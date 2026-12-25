@@ -676,7 +676,10 @@ export default function App() {
       <h2 style={{margin: '0'}}><svg className="i"><use href="#i-bell"/></svg><span data-i18n="h2_notifs">الإشعارات والتنبيهات</span></h2>
       <p className="hint" style={{margin: '4px 0 0'}} data-i18n="hint_notifs">اضغط على أي إشعار لإخفائه وتأكيد قراءته.</p>
     </div>
-    <button type="button" className="qb" id="btnClearAllNotifs" style={{display: 'none', width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--bad)', borderColor: 'color-mix(in srgb,var(--bad) 35%,var(--line))'}} data-i18n="btn_clear_notifs">مسح الكل</button>
+    <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
+      <button type="button" className="qb" id="btnTestSysNotif" style={{width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--pri)', borderColor: 'color-mix(in srgb,var(--pri) 35%,var(--line))'}}>تفعيل / اختبار الإشعارات</button>
+      <button type="button" className="qb" id="btnClearAllNotifs" style={{display: 'none', width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--bad)', borderColor: 'color-mix(in srgb,var(--bad) 35%,var(--line))'}} data-i18n="btn_clear_notifs">مسح الكل</button>
+    </div>
   </div>
   <div id="notifList"></div>
 </div>

@@ -1650,6 +1650,8 @@ function setView(v){
   if(v==="x"){ repSub="stat"; v="r"; }
   else if(v==="a"){ repSub="ai"; v="r"; }
   if(v==="b") settingsMenu();
+  else document.body.classList.remove("in-settings-sub");
+  document.body.classList.toggle("in-subpage", v==="b"||v==="n"||v==="d");
   [["s","vSales","nS"],["m","vMnt","nM"],["d","vDebt","nD"],["i","vInv","nI"],["r","vRep","nR"],["n","vNotif","nN"],["b","vBak","nB"]].forEach(function(a){
     $(a[1]).style.display=v===a[0]?"":"none";
     $(a[2]).classList.toggle("on", v===a[0]);
@@ -1662,6 +1664,7 @@ function setView(v){
   else if(v==="m") renderMnt();
   else if(v==="r") setRepSub(repSub);
   else if(v==="n" && typeof refreshNotifications==="function") refreshNotifications(true);
+  try{ window.scrollTo(0,0); }catch(e){}
 }
 function isBarcodeEnabled(){
   var v=null; try{ v=localStorage.getItem("star_barcode_on"); }catch(e){}
@@ -4702,27 +4705,52 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     if(_sysInit) return _sysInit;
     var P=sysPlug();
     if(P){
-      _sysInit=(async function(){
+      var p=(async function(){
         try{
           var pm=await P.checkPermissions();
           if(pm.display==="prompt"||pm.display==="prompt-with-rationale") pm=await P.requestPermissions();
-          if(pm.display!=="granted") return false;
-          try{ await P.createChannel({id:SYS_CH,name:isEn()?"Star POS alerts":"تنبيهات Star POS",description:"",importance:4,visibility:0,vibration:true}); }catch(e){}
+          if(pm.display!=="granted"){ _sysInit=null; return false; }
+          try{ await P.createChannel({id:SYS_CH,name:isEn()?"Star POS alerts":"تنبيهات Star POS",description:isEn()?"Inventory, backup & month-end alerts":"تنبيهات المخزون والنسخ الاحتياطي ونهاية الشهر",importance:5,visibility:1,vibration:true}); }catch(e){}
           if(!window.__sysClickBound){ window.__sysClickBound=1; P.addListener("localNotificationActionPerformed",function(ev){ sysClick((ev&&ev.notification&&ev.notification.extra)||{}); }); }
           return true;
-        }catch(e){ return false; }
+        }catch(e){ _sysInit=null; return false; }
       })();
+      _sysInit=p;
+      return p;
     } else if(window.Notification){
-      _sysInit=(async function(){
+      var p2=(async function(){
         try{
           if(Notification.permission==="granted") return true;
-          if(Notification.permission==="denied") return false;
-          return (await Notification.requestPermission())==="granted";
-        }catch(e){ return false; }
+          if(Notification.permission==="denied"){ _sysInit=null; return false; }
+          var res=(await Notification.requestPermission())==="granted";
+          if(!res) _sysInit=null;
+          return res;
+        }catch(e){ _sysInit=null; return false; }
       })();
-    } else _sysInit=Promise.resolve(false);
-    return _sysInit;
+      _sysInit=p2;
+      return p2;
+    } else {
+      return Promise.resolve(false);
+    }
   }
+  window.testSystemNotification = function(){
+    var en=isEn();
+    _sysInit=null;
+    sysEnsure().then(function(ok){
+      if(!ok){
+        alert(en?"Notification permission was denied. Please enable Notifications for Star POS in your device Settings.":"تم رفض صلاحية الإشعارات. يرجى تفعيل الإشعارات لتطبيق Star POS من إعدادات الهاتف.");
+        return;
+      }
+      var P=sysPlug();
+      var title=en?"Star POS Notifications Active":"إشعارات Star POS مفعّلة";
+      var body=en?"External alerts will appear here even outside the app.":"ستظهر التنبيهات المهمة هنا خارج التطبيق.";
+      if(P){
+        P.schedule({notifications:[{id:999001,title:title,body:body,channelId:SYS_CH,schedule:{at:new Date(Date.now()+800),allowWhileIdle:true},extra:{kind:"test"}}]}).catch(function(){});
+      } else if(window.Notification){
+        new Notification(title,{body:body,tag:"star_test"});
+      }
+    });
+  };
   /* نص إشعار النظام: بدون أرقام أرباح لأنه قد يظهر على شاشة القفل */
   function sysText(n){
     var en=isEn();
@@ -4733,7 +4761,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     return sysEnsure().then(function(ok){
       if(!ok) return;
       var P=sysPlug(), tx=sysText(n), ex={key:n.key,kind:n.kind,ym:n.ym||"",itemId:(n.itemId==null?"":n.itemId)};
-      if(P) return P.schedule({notifications:[{id:sysNid(n.key),title:tx[0],body:tx[1],channelId:SYS_CH,extra:ex}]});
+      if(P) return P.schedule({notifications:[{id:sysNid(n.key),title:tx[0],body:tx[1],channelId:SYS_CH,schedule:{at:new Date(Date.now()+1000),allowWhileIdle:true},extra:ex}]});
       var nt=new Notification(tx[0],{body:tx[1],tag:n.key});
       nt.onclick=function(){ try{ window.focus(); }catch(e){} sysClick(ex); try{ nt.close(); }catch(e){} };
     }).catch(function(){});
@@ -4765,6 +4793,12 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     else fresh.forEach(sysShow);
     sysSchedule();
   }
+
+  if($("btnTestSysNotif")){
+    $("btnTestSysNotif").onclick=function(){ if(typeof window.testSystemNotification==="function") window.testSystemNotification(); };
+  }
+  setTimeout(function(){ try{ sysEnsure().then(function(ok){ if(ok) sysSchedule(); }); }catch(e){} }, 1800);
+  document.addEventListener("deviceready", function(){ try{ _sysInit=null; sysEnsure().then(function(ok){ if(ok) sysSchedule(); }); }catch(e){} }, false);
 
   window.refreshNotifications = function(renderPanel){
     var list = buildActiveNotifications();

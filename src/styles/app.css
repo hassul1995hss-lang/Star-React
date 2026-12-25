@@ -1482,3 +1482,12 @@ input,textarea,select,[contenteditable="true"],.allow-select,#myHwId,.lic-code{-
 .hdr-back-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;flex:none;padding:0;transition:transform .12s,background .15s}
 .hdr-back-btn:active{transform:scale(.94)}
 html[dir="rtl"] .hdr-back-btn svg{transform:rotate(180deg)}
+
+@keyframes starPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#vSales,#vMnt,#vDebt,#vInv,#vRep,#vNotif,#vBak,#vBak .sp{animation:starPageIn .18s ease-out}
+@media (max-width:899px){
+  body.in-subpage #navTabs{display:none!important}
+  body.in-settings-sub .bnav{display:none!important}
+}
+body.in-settings-sub #navTabs{display:none!important}
+body.in-settings-sub #bkMsg:empty{display:none!important}

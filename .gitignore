@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+out/
+android/
+src-tauri/target/
+*.local
+.DS_Store

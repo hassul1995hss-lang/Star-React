@@ -4349,6 +4349,28 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     return true;
   }
 
+  /* ربط زر الرجوع المرئي في الشريط العلوي */
+  function syncNativeBackBtn(){
+    var b = $("nativeBackBtn"); if(!b) return;
+    var show = !!(getOpenSettingsSubpage() || (typeof curView !== "undefined" && curView !== "s"));
+    if(!show){
+      var vS = $("vSales");
+      if(vS && vS.style.display === "none") show = true;
+    }
+    b.style.display = show ? "inline-flex" : "none";
+    b.title = (currentLang === "en") ? "Back" : "رجوع";
+  }
+  if($("nativeBackBtn")){
+    $("nativeBackBtn").addEventListener("click", function(){ handleAppBack(true); });
+  }
+  var _sb0 = syncBottomBar;
+  syncBottomBar = function(){ _sb0(); syncNativeBackBtn(); };
+  var _so0 = settingsOpen;
+  settingsOpen = function(k){ _so0(k); syncNativeBackBtn(); };
+  var _sm0 = settingsMenu;
+  settingsMenu = function(){ _sm0(); syncNativeBackBtn(); };
+  syncNativeBackBtn();
+
   /* ربط زر الرجوع في أندرويد (Capacitor App Plugin) */
   function bindCapacitorBack(){
     if(window.__starCapBackBound) return true;

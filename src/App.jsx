@@ -118,6 +118,9 @@ export default function App() {
 <button type="button" id="sideToggleBtn" aria-label="Toggle Sidebar" title="إخفاء / إظهار القائمة (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
 <div className="main-header-bar">
   <div className="header-brand">
+    <button type="button" id="nativeBackBtn" className="hdr-back-btn" aria-label="Back" title="رجوع" style={{display: 'none'}}>
+      <svg className="i"><use href="#i-chev"/></svg>
+    </button>
     <img id="topShopLogo" className="header-logo" alt="Logo" />
     <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span></h1>
   </div>

@@ -7,6 +7,7 @@ export function initTauriBridge() {
     window.electronAPI = {
       getMachineGuid: () => inv('get_machine_guid'),
       getAppVersion: () => inv('get_app_version'),
+      saveBackup: (fileName, dataStr) => inv('save_backup_file', { fileName, content: dataStr }),
     };
   }
 }

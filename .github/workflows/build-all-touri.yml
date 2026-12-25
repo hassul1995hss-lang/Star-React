@@ -35,7 +35,7 @@ jobs:
           [ -f assets/icon-only.png ] && cp assets/icon-only.png dist/icon-only.png || true
           cp -r assets/*.png dist/ 2>/dev/null || true
 
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/app@6 @capacitor/share@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/app@6 @capacitor/share@6 @capacitor/local-notifications@6 @capacitor/status-bar@6
 
           cat << 'EOF' > capacitor.config.json
           {
@@ -179,6 +179,26 @@ jobs:
           sed -i -E "s/versionName\s+\"[^\"]+\"/versionName \"$VER_NAME\"/g" android/app/build.gradle || true
           sed -i 's/android:debuggable="true"/android:debuggable="false"/g' android/app/src/main/AndroidManifest.xml || true
 
+          python3 - << 'PY'
+          p = "android/app/src/main/AndroidManifest.xml"
+          with open(p, "r", encoding="utf-8") as f:
+              m = f.read()
+          perms = [
+              '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+              '<uses-permission android:name="android.permission.VIBRATE" />',
+              '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+              '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />',
+          ]
+          for perm in perms:
+              name = perm.split('"')[1]
+              if name not in m:
+                  m = m.replace("<application", perm + "\n    <application", 1)
+          if "windowSoftInputMode" not in m:
+              m = m.replace("<activity", '<activity android:windowSoftInputMode="adjustResize"', 1)
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(m)
+          PY
+
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
@@ -264,6 +284,7 @@ jobs:
           serde = { version = "1", features = ["derive"] }
           serde_json = "1"
           base64 = "0.22"
+          rfd = "0.15"
 
           [profile.release]
           panic = "abort"
@@ -314,6 +335,24 @@ jobs:
           }
 
           #[tauri::command]
+          async fn save_backup_file(file_name: String, content: String) -> Result<Option<String>, String> {
+              tauri::async_runtime::spawn_blocking(move || {
+                  let path = rfd::FileDialog::new()
+                      .set_file_name(&file_name)
+                      .add_filter("JSON", &["json"])
+                      .save_file();
+                  if let Some(p) = path {
+                      fs::write(&p, content.as_bytes()).map_err(|e| e.to_string())?;
+                      Ok(Some(p.to_string_lossy().to_string()))
+                  } else {
+                      Ok(None)
+                  }
+              })
+              .await
+              .map_err(|e| e.to_string())?
+          }
+
+          #[tauri::command]
           fn get_machine_guid() -> String {
               #[cfg(target_os = "windows")]
               {
@@ -347,6 +386,7 @@ jobs:
                   .invoke_handler(tauri::generate_handler![
                       sqlite_load,
                       sqlite_save,
+                      save_backup_file,
                       get_machine_guid,
                       get_app_version
                   ])

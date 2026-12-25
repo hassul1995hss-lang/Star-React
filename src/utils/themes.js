@@ -102,6 +102,15 @@ export function applyAppTheme() {
   const mt = document.querySelector('meta[name="theme-color"]');
   if (mt) mt.setAttribute('content', p ? p.bg : mode === 'dark' ? '#0b1120' : '#eef2f7');
   root.style.colorScheme = mode;
+  try {
+    const C = window.Capacitor;
+    const SB = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.StatusBar;
+    if (SB) {
+      const bg = p ? p.bg : mode === 'dark' ? '#0b1120' : '#eef2f7';
+      SB.setBackgroundColor({ color: bg }).catch(() => {});
+      SB.setStyle({ style: mode === 'dark' ? 'DARK' : 'LIGHT' }).catch(() => {});
+    }
+  } catch {}
 }
 
 if (typeof window !== 'undefined') {

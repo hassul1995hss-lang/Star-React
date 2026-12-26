@@ -720,13 +720,17 @@ export default function App() {
 <div id="vBak" style={{display: 'none'}}>
 <p id="bkMsg" className="hint" style={{fontSize: '14px', margin: '0 0 10px'}}></p>
 <div id="setMenu">
-<button className="mrow" data-sp="shop"><span className="ic"><svg className="i"><use href="#i-store"/></svg></span><span className="mt"><span data-i18n="sg_shop">المحل والفاتورة</span><small data-i18n="sg_shop_d">الاسم واللوغو وبيانات الفاتورة</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow" data-sp="pref"><span className="ic"><svg className="i"><use href="#i-sliders"/></svg></span><span className="mt"><span data-i18n="sg_pref">التفضيلات</span><small data-i18n="sg_pref_d">اللغة والعملة</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow" data-sp="adv"><span className="ic"><svg className="i"><use href="#i-bolt"/></svg></span><span className="mt"><span data-i18n="sg_adv">ميزات متقدمة</span><small data-i18n="sg_adv_d">العملة الثانوية وتفعيل الباركود</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow" data-sp="sync"><span className="ic"><svg className="i"><use href="#i-save"/></svg></span><span className="mt"><span data-i18n="sg_sync">النسخ الاحتياطي والمزامنة</span><small data-i18n="sg_sync_d">تصدير واستيراد ملف نسخة مشفّرة بين الأجهزة</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow" data-sp="app"><span className="ic"><svg className="i"><use href="#i-info"/></svg></span><span className="mt"><span data-i18n="sg_app">التطبيق والترخيص</span><small data-i18n="sg_app_d">الإصدار وتفعيل الاشتراك</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow" data-sp="about"><span className="ic"><svg className="i"><use href="#i-user"/></svg></span><span className="mt"><span data-i18n="sg_about">حقوق الملكية والتواصل</span><small data-i18n="sg_about_d">المطوّر والدعم الفني</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
-<button className="mrow danger" data-sp="danger"><span className="ic"><svg className="i"><use href="#i-trash"/></svg></span><span className="mt"><span style={{color: 'var(--bad)'}} data-i18n="sg_danger">منطقة الخطر</span><small data-i18n="sg_danger_d">ضبط المصنع ومسح البيانات</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
+<h2 className="set-title" data-i18n="tab_set">الإعدادات</h2>
+<div className="set-group" data-i18n="sg_g_general">عام</div>
+<button className="mrow" data-sp="shop"><span className="ic"><svg className="i"><use href="#i-store"/></svg></span><span className="mt"><span data-i18n="sg_shop">المحل والفاتورة</span><small data-i18n="sg_shop_d">الاسم واللوغو وبيانات الفاتورة</small></span></button>
+<button className="mrow" data-sp="pref"><span className="ic"><svg className="i"><use href="#i-sliders"/></svg></span><span className="mt"><span data-i18n="sg_pref">التفضيلات</span><small data-i18n="sg_pref_d">اللغة والعملة</small></span></button>
+<button className="mrow" data-sp="adv"><span className="ic"><svg className="i"><use href="#i-bolt"/></svg></span><span className="mt"><span data-i18n="sg_adv">ميزات متقدمة</span><small data-i18n="sg_adv_d">العملة الثانوية وتفعيل الباركود</small></span></button>
+<div className="set-group" data-i18n="sg_g_data">البيانات</div>
+<button className="mrow" data-sp="sync"><span className="ic"><svg className="i"><use href="#i-save"/></svg></span><span className="mt"><span data-i18n="sg_sync">النسخ الاحتياطي والمزامنة</span><small data-i18n="sg_sync_d">تصدير واستيراد ملف نسخة مشفّرة بين الأجهزة</small></span></button>
+<div className="set-group" data-i18n="sg_g_info">حول</div>
+<button className="mrow" data-sp="app"><span className="ic"><svg className="i"><use href="#i-info"/></svg></span><span className="mt"><span data-i18n="sg_app">التطبيق والترخيص</span><small data-i18n="sg_app_d">الإصدار وتفعيل الاشتراك</small></span></button>
+<button className="mrow" data-sp="about"><span className="ic"><svg className="i"><use href="#i-user"/></svg></span><span className="mt"><span data-i18n="sg_about">حقوق الملكية والتواصل</span><small data-i18n="sg_about_d">المطوّر والدعم الفني</small></span></button>
+<button className="mrow danger" data-sp="danger"><span className="ic"><svg className="i"><use href="#i-trash"/></svg></span><span className="mt"><span style={{color: 'var(--bad)'}} data-i18n="sg_danger">منطقة الخطر</span><small data-i18n="sg_danger_d">ضبط المصنع ومسح البيانات</small></span></button>
 </div>
 <div className="sp" id="sp-shop" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_shop">المحل والفاتورة</span></h2></div><div className="card">
     <label data-i18n="lbl_shop_name">اسم المحل / المتجر:</label>
@@ -754,7 +758,7 @@ export default function App() {
     <button className="add" id="btnSaveShopProfile" style={{marginTop: '14px'}} data-i18n="btn_save_shop_profile">حفظ بيانات المحل </button></div></div>
 <div className="sp" id="sp-adv" style={{display: 'none'}}>
   <div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_adv">ميزات متقدمة</span></h2></div>
-  <button className="mrow" data-sp="sec"><span className="ic"><svg className="i"><use href="#i-cash"/></svg></span><span className="mt"><span data-i18n="sg_sec">العملة الثانوية</span><small data-i18n="sg_sec_d">عرض الفاتورة بعملة ثانية وسعر الصرف</small></span><svg className="i chev"><use href="#i-chev"/></svg></button>
+  <button className="mrow" data-sp="sec"><span className="ic"><svg className="i"><use href="#i-cash"/></svg></span><span className="mt"><span data-i18n="sg_sec">العملة الثانوية</span><small data-i18n="sg_sec_d">عرض الفاتورة بعملة ثانية وسعر الصرف</small></span></button>
   <div className="sw-row">
     <div className="sw-info">
       <span className="ic"><svg className="i"><use href="#i-scan"/></svg></span>
@@ -783,9 +787,9 @@ export default function App() {
     <button className="add" id="secSave" style={{marginTop: '10px'}} data-i18n="btn_sec_save">حفظ العملة الثانوية</button></div></div>
 <div className="sp" id="sp-pref" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_pref">التفضيلات</span></h2></div><div className="card">
     <label data-i18n="lbl_lang">لغة واجهة البرنامج:</label>
-    <div className="row" style={{gridTemplateColumns: '1fr 1fr', marginTop: '4px'}}>
-      <button className="lang-btn on" id="btnLangAr" style={{padding: '10px', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer'}}>العربية</button>
-      <button className="lang-btn" id="btnLangEn" style={{padding: '10px', fontSize: '14px', cursor: 'pointer'}}>English</button>
+    <div className="th-modes">
+      <button className="lang-btn on" id="btnLangAr">العربية</button>
+      <button className="lang-btn" id="btnLangEn">English</button>
     </div>
     <label data-i18n="lbl_curr_symbol">عملة البرنامج (تُطبّق فوراً):</label>
     <select id="selCurrency">

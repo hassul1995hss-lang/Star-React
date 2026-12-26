@@ -25,7 +25,7 @@ var I18N = {
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
     tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
-    tab_set: "الإعدادات", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
+    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
     sg_sec: "العملة الثانوية", sg_sec_d: "عرض الفاتورة بعملة ثانية وسعر الصرف",
     lbl_cart_sec: "بالعملة الثانوية",
@@ -299,7 +299,7 @@ var I18N = {
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
     tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
-    tab_set: "Settings", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
+    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
     sg_sec: "Secondary Currency", sg_sec_d: "Show invoices in a second currency with exchange rate",
     lbl_cart_sec: "In secondary currency",
@@ -4035,8 +4035,8 @@ function renderThemeUI(){
   document.querySelectorAll("#thModes button").forEach(function(b){ b.className=(b.getAttribute("data-m")===mode)?"on":""; });
   var g=$("thGrid"); if(!g) return;
   g.innerHTML=THEMES.map(function(t){
-    var sw=dark?t.sd:t.sw;
-    return '<button type="button" class="th-card'+(t.id===acc?' on':'')+'" data-t="'+t.id+'"><div class="th-prev"><i style="background:'+sw[0]+'"></i><i style="background:'+sw[2]+'"></i><i style="background:'+sw[1]+'"></i></div><b><span>'+(en?t.en:t.ar)+'</span><em>✓</em></b></button>';
+    var p=dark?t.d:t.l, name=en?t.en:t.ar;
+    return '<button type="button" class="th-card'+(t.id===acc?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===acc)+'"><i style="background:linear-gradient('+p.pri+' 0 70%,'+p.pri2+' 70%)"></i><span>'+name+'</span></button>';
   }).join("");
   g.querySelectorAll(".th-card").forEach(function(c){ c.onclick=function(){ try{ localStorage.setItem("star_theme_accent",this.getAttribute("data-t")); }catch(e){} applyAppTheme(); renderThemeUI(); }; });
 }

@@ -25,7 +25,7 @@ var I18N = {
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
     tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
-    tab_set: "الإعدادات",
+    tab_set: "الإعدادات", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
     sg_sec: "العملة الثانوية", sg_sec_d: "عرض الفاتورة بعملة ثانية وسعر الصرف",
     lbl_cart_sec: "بالعملة الثانوية",
@@ -299,7 +299,7 @@ var I18N = {
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
     tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
-    tab_set: "Settings",
+    tab_set: "Settings", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
     sg_sec: "Secondary Currency", sg_sec_d: "Show invoices in a second currency with exchange rate",
     lbl_cart_sec: "In secondary currency",
@@ -1652,7 +1652,7 @@ function setView(v){
   if(v==="b") settingsMenu();
   else document.body.classList.remove("in-settings-sub");
   document.body.classList.toggle("in-subpage", v==="b"||v==="n"||v==="d");
-  [["s","vSales","nS"],["m","vMnt","nM"],["d","vDebt","nD"],["i","vInv","nI"],["r","vRep","nR"],["n","vNotif","nN"],["b","vBak","nB"]].forEach(function(a){
+  [["s","vSales","nS"],["m","vMnt","nM"],["d","vDebt","nD"],["i","vInv","nI"],["r","vRep","nR"],["n","vNotif","nN"],["b","vBak","nB"],["h","vHome","nH"]].forEach(function(a){
     $(a[1]).style.display=v===a[0]?"":"none";
     $(a[2]).classList.toggle("on", v===a[0]);
   });
@@ -1687,8 +1687,13 @@ $("nS").onclick=function(){setView("s"); focusSaleBarcode();};
 $("nI").onclick=function(){setView("i")};
 $("nM").onclick=function(){setView("m")};
 $("nR").onclick=function(){setView("r")};
-$("nN").onclick=function(){ if($("vNotif") && $("vNotif").style.display!=="none"){ setView("s"); } else { setView("n"); } };
-$("nB").onclick=function(){ if($("vBak") && $("vBak").style.display!=="none"){ setView("s"); } else { setView("b"); } };
+$("nN").onclick=function(){ if($("vNotif") && $("vNotif").style.display!=="none"){ setView("h"); } else { setView("n"); } };
+$("nB").onclick=function(){ setView("b"); };
+$("nH").onclick=function(){ setView("h"); };
+if($("appTitle")) $("appTitle").onclick=function(){ setView("h"); };
+document.querySelectorAll("#vHome [data-go]").forEach(function(b){
+  b.addEventListener("click", function(){ var t=$(b.getAttribute("data-go")); if(t) t.click(); });
+});
 
 $("iAdd").onclick=function(){
   var n=$("iname").value.trim(), q=parseInt($("iqty").value), w=parseFloat($("iwhole").value), r=parseFloat($("iretail").value);
@@ -4053,8 +4058,8 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   if(window.__starNavInit) return;
   window.__starNavInit = true;
 
-  var currentTab = "s";
-  var tabHist = ["s"];
+  var currentTab = "h";
+  var tabHist = ["h"];
   var navDepth = 0;
   var ignorePop = 0;
   var navBusy = false;
@@ -4149,8 +4154,8 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   setView = function(v){
     var beforeTab = currentTab;
     _prevSetView(v);
-    var actualTab = "s";
-    [["s","vSales"],["d","vDebt"],["i","vInv"],["m","vMnt"],["r","vRep"],["n","vNotif"],["b","vBak"],["w","vWk"]].forEach(function(p){
+    var actualTab = "h";
+    [["h","vHome"],["s","vSales"],["d","vDebt"],["i","vInv"],["m","vMnt"],["r","vRep"],["n","vNotif"],["b","vBak"],["w","vWk"]].forEach(function(p){
       var el = $(p[1]);
       if(el && el.style.display !== "none") actualTab = p[0];
     });
@@ -4166,7 +4171,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
           tabHist.push(actualTab);
           if(tabHist.length > 20) tabHist.shift();
         }
-        if(actualTab !== "s" || tabHist.length > 1){
+        if(actualTab !== "h" || tabHist.length > 1){
           navPush("tab:" + actualTab);
         }
       }
@@ -4248,13 +4253,13 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   });
 
   function goBackOneTab(fromNative){
-    var target = "s";
+    var target = "h";
     if(tabHist.length > 1){
       tabHist.pop();
-      target = tabHist[tabHist.length - 1] || "s";
+      target = tabHist[tabHist.length - 1] || "h";
     } else {
-      tabHist = ["s"];
-      target = "s";
+      tabHist = ["h"];
+      target = "h";
     }
     navBusy = true;
     try{
@@ -4336,7 +4341,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     }
 
     /* 4. الرجوع من شاشة إعداد وضع العامل أو من التبويبات إلى التبويب السابق / الرئيسية */
-    if(currentTab !== "s"){
+    if(currentTab !== "h"){
       goBackOneTab(fromNative);
       return true;
     }
@@ -4355,11 +4360,8 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   /* ربط زر الرجوع المرئي في الشريط العلوي */
   function syncNativeBackBtn(){
     var b = $("nativeBackBtn"); if(!b) return;
-    var show = !!(getOpenSettingsSubpage() || (typeof curView !== "undefined" && curView !== "s"));
-    if(!show){
-      var vS = $("vSales");
-      if(vS && vS.style.display === "none") show = true;
-    }
+    var home = $("vHome");
+    var show = !!(getOpenSettingsSubpage() || (home && home.style.display === "none"));
     b.style.display = show ? "inline-flex" : "none";
     b.title = (currentLang === "en") ? "Back" : "رجوع";
   }
@@ -4733,24 +4735,6 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
       return Promise.resolve(false);
     }
   }
-  window.testSystemNotification = function(){
-    var en=isEn();
-    _sysInit=null;
-    sysEnsure().then(function(ok){
-      if(!ok){
-        alert(en?"Notification permission was denied. Please enable Notifications for Star POS in your device Settings.":"تم رفض صلاحية الإشعارات. يرجى تفعيل الإشعارات لتطبيق Star POS من إعدادات الهاتف.");
-        return;
-      }
-      var P=sysPlug();
-      var title=en?"Star POS Notifications Active":"إشعارات Star POS مفعّلة";
-      var body=en?"External alerts will appear here even outside the app.":"ستظهر التنبيهات المهمة هنا خارج التطبيق.";
-      if(P){
-        P.schedule({notifications:[{id:999001,title:title,body:body,channelId:SYS_CH,schedule:{at:new Date(Date.now()+800),allowWhileIdle:true},extra:{kind:"test"}}]}).catch(function(){});
-      } else if(window.Notification){
-        new Notification(title,{body:body,tag:"star_test"});
-      }
-    });
-  };
   /* نص إشعار النظام: بدون أرقام أرباح لأنه قد يظهر على شاشة القفل */
   function sysText(n){
     var en=isEn();
@@ -4761,7 +4745,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     return sysEnsure().then(function(ok){
       if(!ok) return;
       var P=sysPlug(), tx=sysText(n), ex={key:n.key,kind:n.kind,ym:n.ym||"",itemId:(n.itemId==null?"":n.itemId)};
-      if(P) return P.schedule({notifications:[{id:sysNid(n.key),title:tx[0],body:tx[1],channelId:SYS_CH,schedule:{at:new Date(Date.now()+1000),allowWhileIdle:true},extra:ex}]});
+      if(P) return P.schedule({notifications:[{id:sysNid(n.key),title:tx[0],body:tx[1],channelId:SYS_CH,smallIcon:"ic_stat_star",largeIcon:"ic_notify_large",iconColor:"#1F6F9A",schedule:{at:new Date(Date.now()+1000),allowWhileIdle:true},extra:ex}]});
       var nt=new Notification(tx[0],{body:tx[1],tag:n.key});
       nt.onclick=function(){ try{ window.focus(); }catch(e){} sysClick(ex); try{ nt.close(); }catch(e){} };
     }).catch(function(){});
@@ -4776,10 +4760,10 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
       var en=isEn(), arr=[], pad=function(v){ return (v<10?"0":"")+v; };
       [0,1].forEach(function(k){
         var d=new Date(y,m+k+1,0,9,0,0), ym=d.getFullYear()+"-"+pad(d.getMonth()+1), key="month_end_"+ym;
-        if(d.getTime()>Date.now()) arr.push({id:sysNid(key),title:en?"Month-end":"نهاية الشهر",body:en?("Review the "+ym+" report"):("اطّلع على تقرير جرد "+ym),schedule:{at:d,allowWhileIdle:true},channelId:SYS_CH,extra:{key:key,kind:"month_end",ym:ym,itemId:""}});
+        if(d.getTime()>Date.now()) arr.push({id:sysNid(key),title:en?"Month-end":"نهاية الشهر",body:en?("Review the "+ym+" report"):("اطّلع على تقرير جرد "+ym),schedule:{at:d,allowWhileIdle:true},channelId:SYS_CH,smallIcon:"ic_stat_star",largeIcon:"ic_notify_large",iconColor:"#1F6F9A",extra:{key:key,kind:"month_end",ym:ym,itemId:""}});
       });
       var bk=anchor+BK_REMIND_MS, kBk="bk_due_"+anchor;
-      if(bk>Date.now()) arr.push({id:sysNid(kBk),title:en?"Backup Required":"مطلوب إنشاء نسخة احتياطية",body:en?"7 days have passed since your last backup.":"مرّ 7 أيام دون حفظ نسخة احتياطية.",schedule:{at:new Date(bk),allowWhileIdle:true},channelId:SYS_CH,extra:{key:kBk,kind:"backup",ym:"",itemId:""}});
+      if(bk>Date.now()) arr.push({id:sysNid(kBk),title:en?"Backup Required":"مطلوب إنشاء نسخة احتياطية",body:en?"7 days have passed since your last backup.":"مرّ 7 أيام دون حفظ نسخة احتياطية.",schedule:{at:new Date(bk),allowWhileIdle:true},channelId:SYS_CH,smallIcon:"ic_stat_star",largeIcon:"ic_notify_large",iconColor:"#1F6F9A",extra:{key:kBk,kind:"backup",ym:"",itemId:""}});
       if(arr.length) P.schedule({notifications:arr}).catch(function(){});
     });
   }
@@ -4794,9 +4778,6 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
     sysSchedule();
   }
 
-  if($("btnTestSysNotif")){
-    $("btnTestSysNotif").onclick=function(){ if(typeof window.testSystemNotification==="function") window.testSystemNotification(); };
-  }
   setTimeout(function(){ try{ sysEnsure().then(function(ok){ if(ok) sysSchedule(); }); }catch(e){} }, 1800);
   document.addEventListener("deviceready", function(){ try{ _sysInit=null; sysEnsure().then(function(ok){ if(ok) sysSchedule(); }); }catch(e){} }, false);
 

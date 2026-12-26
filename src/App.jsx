@@ -125,9 +125,6 @@ export default function App() {
     <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span></h1>
   </div>
   <div className="hdr-actions">
-    <button type="button" id="nB" className="hdr-notif-btn" aria-label="Settings" title="الإعدادات">
-      <svg className="i"><use href="#i-gear"/></svg>
-    </button>
     <button type="button" id="nN" className="hdr-notif-btn" aria-label="Notifications" title="الإشعارات">
       <span className="nbadge-wrap"><svg className="i"><use href="#i-bell"/></svg><span id="notifBadge" className="notif-badge" style={{display: 'none'}}>0</span></span>
     </button>
@@ -170,15 +167,51 @@ export default function App() {
 </button>
 
 <div className="tabs" id="navTabs">
-  <button id="nS" className="on"><svg className="i"><use href="#i-receipt"/></svg><span data-i18n="tab_sales">المبيعات</span></button>
+  <button id="nH" className="on"><svg className="i"><use href="#i-home"/></svg><span data-i18n="tab_home">الرئيسية</span></button>
+  <button id="nS"><svg className="i"><use href="#i-receipt"/></svg><span data-i18n="tab_sales">المبيعات</span></button>
   <button id="nM"><svg className="i"><use href="#i-wrench"/></svg><span data-i18n="tab_mnt">الصيانة</span></button>
   <button id="nD"><svg className="i"><use href="#i-wallet"/></svg><span data-i18n="tab_debt">الديون</span></button>
   <button id="nI"><svg className="i"><use href="#i-package"/></svg><span data-i18n="tab_inv">المخزون</span></button>
   <button id="nR"><svg className="i"><use href="#i-chart"/></svg><span data-i18n="tab_rep">التقارير</span></button>
+  <button id="nB"><svg className="i"><use href="#i-gear"/></svg><span data-i18n="tab_set">الإعدادات</span></button>
+</div>
+
+{/* الشاشة الرئيسية */}
+<div id="vHome" className="home-grid">
+  <button type="button" className="home-tile t-nS" data-go="nS">
+    <span className="home-ic"><svg className="i"><use href="#i-receipt"/></svg></span>
+    <b data-i18n="tab_sales">المبيعات</b>
+    <small data-i18n="home_s">بيع ومصاريف ومرتجعات</small>
+  </button>
+  <button type="button" className="home-tile t-nM" data-go="nM">
+    <span className="home-ic"><svg className="i"><use href="#i-wrench"/></svg></span>
+    <b data-i18n="tab_mnt">الصيانة</b>
+    <small data-i18n="home_m">استلام ومتابعة الأجهزة</small>
+  </button>
+  <button type="button" className="home-tile t-nD" data-go="nD">
+    <span className="home-ic"><svg className="i"><use href="#i-wallet"/></svg></span>
+    <b data-i18n="tab_debt">الديون</b>
+    <small data-i18n="home_d">الزبائن والدفعات</small>
+  </button>
+  <button type="button" className="home-tile t-nI" data-go="nI">
+    <span className="home-ic"><svg className="i"><use href="#i-package"/></svg></span>
+    <b data-i18n="tab_inv">المخزون</b>
+    <small data-i18n="home_i">الأصناف والكميات</small>
+  </button>
+  <button type="button" className="home-tile t-nR" data-go="nR">
+    <span className="home-ic"><svg className="i"><use href="#i-chart"/></svg></span>
+    <b data-i18n="tab_rep">التقارير</b>
+    <small data-i18n="home_r">الأرباح والإحصائيات</small>
+  </button>
+  <button type="button" className="home-tile t-nB" data-go="nB">
+    <span className="home-ic"><svg className="i"><use href="#i-gear"/></svg></span>
+    <b data-i18n="tab_set">الإعدادات</b>
+    <small data-i18n="home_b">المحل والنسخ الاحتياطي</small>
+  </button>
 </div>
 
 {/* 1. شاشة المبيعات */}
-<div id="vSales">
+<div id="vSales" style={{display: 'none'}}>
 <div className="card"><label style={{marginTop: '0'}} data-i18n="lbl_date">التاريخ</label><input type="date" id="day" /></div>
 
 <div className="grid" id="salesStats" style={{marginBottom: '12px'}}>
@@ -677,7 +710,6 @@ export default function App() {
       <p className="hint" style={{margin: '4px 0 0'}} data-i18n="hint_notifs">اضغط على أي إشعار لإخفائه وتأكيد قراءته.</p>
     </div>
     <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
-      <button type="button" className="qb" id="btnTestSysNotif" style={{width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--pri)', borderColor: 'color-mix(in srgb,var(--pri) 35%,var(--line))'}}>تفعيل / اختبار الإشعارات</button>
       <button type="button" className="qb" id="btnClearAllNotifs" style={{display: 'none', width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--bad)', borderColor: 'color-mix(in srgb,var(--bad) 35%,var(--line))'}} data-i18n="btn_clear_notifs">مسح الكل</button>
     </div>
   </div>

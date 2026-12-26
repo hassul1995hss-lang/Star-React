@@ -42,7 +42,10 @@ jobs:
             "appId": "com.starpos.app",
             "appName": "Star POS",
             "webDir": "dist",
-            "bundledWebRuntime": false
+            "bundledWebRuntime": false,
+            "plugins": {
+              "LocalNotifications": { "smallIcon": "ic_stat_star", "iconColor": "#1F6F9A" }
+            }
           }
           EOF
 
@@ -165,6 +168,10 @@ jobs:
               fi
             done
           fi
+
+      - name: Add Notification Icons
+        run: |
+          cp -r assets/notification/. android/app/src/main/res/
 
       - name: Configure Manifest & Build Release APK
         run: |

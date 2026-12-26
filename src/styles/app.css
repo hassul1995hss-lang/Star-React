@@ -1491,3 +1491,29 @@ html[dir="rtl"] .hdr-back-btn svg{transform:rotate(180deg)}
 }
 body.in-settings-sub #navTabs{display:none!important}
 body.in-settings-sub #bkMsg:empty{display:none!important}
+/* ===== الشاشة الرئيسية ===== */
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px;animation:starPageIn .18s ease-out}
+.home-tile{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;
+  min-height:100px;padding:14px;
+  background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;
+  font:inherit;text-align:start;cursor:pointer;touch-action:manipulation;
+  transition:transform .14s ease,border-color .15s ease;
+}
+.home-tile:hover{border-color:var(--pri)}
+.home-tile:active{transform:scale(.98)}
+.home-tile:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.home-ic{display:flex;color:var(--pri)}
+.home-ic .i{width:23px;height:23px;margin:0;stroke-width:1.7}
+.home-tile b{font-size:15px;font-weight:700}
+.home-tile small{display:none;font-size:12px}
+.home-tile.t-nS{grid-column:1/-1;min-height:118px;background:var(--pri);border-color:var(--pri);color:#fff}
+.home-tile.t-nS .home-ic{color:#fff}
+.home-tile.t-nS b{font-size:20px}
+.home-tile.t-nS small{display:block;opacity:.85}
+.home-tile.t-nB{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:56px}
+@media (min-width:768px){ .home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+.wk .home-tile.t-nB,.wk:not(.wk-rep) .home-tile.t-nR{display:none}
+#appTitle{cursor:pointer}
+/* على الهاتف والتابلت: التنقل من الشاشة الرئيسية بدل شريط الأقسام */
+@media (max-width:859px){ #navTabs{display:none!important} }

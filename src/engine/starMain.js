@@ -25,7 +25,7 @@ var I18N = {
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
     tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
-    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
+    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", app_sub: "نظام نقاط البيع", h_today: "مبيعات اليوم:", h_new: "+ فاتورة جديدة", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
     sg_sec: "العملة الثانوية", sg_sec_d: "عرض الفاتورة بعملة ثانية وسعر الصرف",
     lbl_cart_sec: "بالعملة الثانوية",
@@ -299,7 +299,7 @@ var I18N = {
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
     tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
-    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
+    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", app_sub: "Point of sale system", h_today: "Today:", h_new: "+ New invoice", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
     sg_sec: "Secondary Currency", sg_sec_d: "Show invoices in a second currency with exchange rate",
     lbl_cart_sec: "In secondary currency",
@@ -1629,8 +1629,39 @@ document.querySelectorAll("#repSubTabs button").forEach(function(b){
   b.onclick = function(){ setRepSub(b.getAttribute("data-sub")); };
 });
 
+function renderHome(){
+  var box=$("vHome"); if(!box) return;
+  var en=isEn(), wk=!!WK.on, td=today();
+  var put=function(id,v){ var el=$(id); if(el) el.textContent=v; };
+  /* وضع العامل: لا مبالغ ولا نسب على الشاشة الرئيسية */
+  if($("hSalesRow")) $("hSalesRow").style.display=wk?"none":"";
+  var sales=data.filter(function(e){ return e&&e.type==="sale"&&e.date===td; }), bills={};
+  sales.forEach(function(e){ bills[e.bid||("s"+e.id)]=1; });
+  var n=Object.keys(bills).length;
+  put("hSalesInfo", wk ? (en?"Sales, expenses, returns":"بيع ومصاريف ومرتجعات") : (en?(n+" invoices today"):("فواتير اليوم: "+n)));
+  var trend=$("hTrend");
+  if(!wk){
+    put("hSales", fmt(sums(td).s));
+    var d=new Date(); d.setDate(d.getDate()-1);
+    var yd=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    var net=function(day){ var r=calc(data.filter(function(e){ return e&&e.date===day; })); return r.s-r.rt; };
+    var y=net(yd), p=y>0?Math.round((net(td)-y)/y*1000)/10:null;
+    trend.style.display=p===null?"none":"";
+    if(p!==null){ trend.textContent=(p>=0?"▲ +":"▼ ")+p+"%"; trend.className="hero-trend"+(p<0?" down":""); }
+  } else { put("hSales",""); trend.textContent=""; trend.style.display="none"; }
+  var work=0, ready=0;
+  rep.forEach(function(x){ if(x.status==="received"||x.status==="working") work++; else if(x.status==="ready") ready++; });
+  put("hMnt", en?(work+" in progress · "+ready+" ready"):("قيد العمل: "+work+" · جاهز: "+ready));
+  var due=0; if(!wk) debts.forEach(function(x){ var r=dRem(x); if(r>0) due+=r; });
+  put("hDebt", wk ? (en?"Customers & payments":"الزبائن والدفعات") : ((en?"Due: ":"المستحقات: ")+fmt(due)));
+  var pcs=0, low=0;
+  inv.forEach(function(x){ var q=Number(x.qty||0); pcs+=q; if(q<=invMin(x)) low++; });
+  put("hInv", en?(pcs+" pcs · "+low+" alerts"):(pcs+" قطعة · تنبيهات: "+low));
+}
+
 function renderAll(){
   renderShopProfile();
+  if($("vHome") && $("vHome").style.display!=="none") renderHome();
   var vS=$("vSales"), vD=$("vDebt"), vI=$("vInv"), vM=$("vMnt"), vR=$("vRep"), vN=$("vNotif");
   if(!vS || vS.style.display!=="none"){ render(); updateItemsForSelectedCategory(); renderCart(); }
   if(vD && vD.style.display!=="none") renderDebts();
@@ -1658,7 +1689,8 @@ function setView(v){
   });
   if($("nN")) $("nN").setAttribute("aria-pressed", v==="n" ? "true" : "false");
   if($("nB")) $("nB").setAttribute("aria-pressed", v==="b" ? "true" : "false");
-  if(v==="s"){ render(); updateItemsForSelectedCategory(); renderCart(); }
+  if(v==="h") renderHome();
+  else if(v==="s"){ render(); updateItemsForSelectedCategory(); renderCart(); }
   else if(v==="d") renderDebts();
   else if(v==="i") renderInv();
   else if(v==="m") renderMnt();
@@ -3215,7 +3247,7 @@ function wkApply(){
   updateWkButtonUI();
   try{ $("rstBtn").parentNode.style.display=on?"none":""; }catch(e){}
   syncWorkerDateLock(true);
-  if(on){ setMode("sale"); setView("s"); }
+  if(on){ setMode("sale"); setView("h"); }
   renderAll();
 }
 function wkPaint(){
@@ -3226,7 +3258,7 @@ function wkPaint(){
 
 var _sv2=setView;
 setView=function(v){
-  if(WK.on){ var P=WK.perms||{}; if(v==="b"||v==="w"||((v==="r"||v==="x"||v==="a")&&!P.rep)) v="s"; }
+  if(WK.on){ var P=WK.perms||{}; if(v==="b"||v==="w"||((v==="r"||v==="x"||v==="a")&&!P.rep)) v="h"; }
   _sv2(v); $("vWk").style.display=v==="w"?"":"none"; if(v==="w") wkPaint();
 };
 var WKB={del:"del",delInv:"del",dDel:"del",repDel:"del",stk:"stk",delItem:"stk",invEdit:"stk",invEditSave:"stk"};
@@ -3247,7 +3279,7 @@ $("wkOpen").onclick=function(){
     setView("w");
   }
 };
-$("wkBack").onclick=function(){ setView("s"); };
+$("wkBack").onclick=function(){ setView("h"); };
 $("wkSavePin").onclick=function(){
   var a=$("wkP1").value, b=$("wkP2").value, m=$("wkMsg");
   if(!(window.crypto&&crypto.subtle)){ m.textContent="Crypto API not supported."; return; }
@@ -3449,7 +3481,7 @@ function renderShopProfile(){
     if(prevImg){ prevImg.src = shopProfile.logo; }
     if(prevWrap){ prevWrap.style.display = "flex"; }
   } else {
-    if(topImg){ topImg.style.display = "none"; }
+    if(topImg){ topImg.src = "./icon-192.png"; topImg.style.display = "block"; }
     if(prevWrap){ prevWrap.style.display = "none"; }
   }
 }
@@ -3876,6 +3908,7 @@ function licNow(){
   }
   return n;
 }
+var licCur=null;
 function licRemSec(r){ return r.life ? 99999*86400 : Math.floor((r.expiryMs-licNow())/1000); }
 
 /* ---- رسالة واتساب التلقائية للمطوّر ---- */
@@ -3943,6 +3976,8 @@ function updateLicBarDisplay(sec, isTrial, r){
   else { text=en?("RENEW TODAY: "+hours+" hours left!"):("تنبيه عاجل: متبقي أقل من يوم ("+hours+" ساعة) على انتهاء الاشتراك!"); color="var(--bad)"; }
   if(licEl){ licEl.textContent=text; licEl.style.color=color; }
   if(setLicEl){ setLicEl.textContent=text; setLicEl.style.color=color; }
+  licCur=r||null;
+  if(typeof window.refreshNotifications==="function") window.refreshNotifications($("vNotif")&&$("vNotif").style.display!=="none");
 }
 
 if($("inLicKey")) $("inLicKey").addEventListener("input",function(){
@@ -4143,9 +4178,8 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   function syncBottomBar(){
     var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     document.body.classList.toggle("is-native-app", native);
-    var vs = $("vSales");
-    var onSales = !vs || vs.style.display !== "none";
-    document.body.classList.toggle("bar-hidden", !onSales);
+    var vh = $("vHome");
+    document.body.classList.toggle("bar-hidden", !!vh && vh.style.display === "none");
   }
   syncBottomBar();
 
@@ -4555,6 +4589,21 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
       }
     });
 
+    /* تذكير بتجديد الاشتراك: قبل 15 و7 و3 أيام ويوم واحد */
+    if(licCur && !licCur.life && !WK.on){
+      var left=licRemSec(licCur), dl=Math.floor(left/86400);
+      if(left>0 && dl<=15){
+        var step=dl<=1?1:(dl<=3?3:(dl<=7?7:15)), kL="lic_"+licCur.expiryMs+"_"+step;
+        if(!dismissed[kL]) list.unshift({
+          key:kL, kind:"license", sev:dl<=3?"bad":"warn", icon:"key",
+          title: en?"Renew your subscription":"تذكير بتجديد الاشتراك",
+          desc: en?(dl>0?("Your subscription ends in "+dl+" days."):"Your subscription ends today.")
+                  :(dl>0?("ينتهي اشتراكك بعد "+dl+" يوم. يرجى التجديد."):"ينتهي اشتراكك اليوم. يرجى التجديد."),
+          actionLabel: en?"Open license":"فتح الترخيص"
+        });
+      }
+    }
+
     /* 2. فحص وجوب النسخة الاحتياطية (كل 7 أيام) */
     var anchorTs = getBackupAnchorTs();
     var elapsed = Date.now() - anchorTs;
@@ -4697,9 +4746,11 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   function sysNid(k){ var h=7; for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))|0; return (Math.abs(h)%2000000000)+10; }
   function sysLoad(){ try{ var o=JSON.parse(localStorage.getItem(SYS_KEY)||"{}"); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
   function sysSave(o){ try{ localStorage.setItem(SYS_KEY,JSON.stringify(o)); }catch(e){} }
+  function openLicensePage(){ if(WK.on) return; setView("b"); settingsOpen("app"); }
   function sysClick(ex){
     ex=ex||{};
     if(ex.kind==="month_end"&&ex.ym) openMonthReport(ex.ym);
+    else if(ex.kind==="license") openLicensePage();
     else if(ex.itemId!=null&&ex.itemId!=="") goToInventoryItem(ex.itemId);
     else setView("n");
   }
@@ -4753,7 +4804,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
   /* جدولة تنبيهات تصل حتى والتطبيق مغلق (أندرويد فقط): نهاية الشهر + موعد النسخة الاحتياطية */
   function sysSchedule(){
     var P=sysPlug(); if(!P) return;
-    var now=new Date(), y=now.getFullYear(), m=now.getMonth(), anchor=getBackupAnchorTs(), sig=y+"-"+m+"|"+anchor;
+    var now=new Date(), y=now.getFullYear(), m=now.getMonth(), anchor=getBackupAnchorTs(), lx=(licCur&&!licCur.life)?licCur.expiryMs:0, sig=y+"-"+m+"|"+anchor+"|"+lx+"|"+(licCur?1:0);
     if(sig===_sysSig) return; _sysSig=sig;
     sysEnsure().then(function(ok){
       if(!ok) return;
@@ -4764,6 +4815,15 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
       });
       var bk=anchor+BK_REMIND_MS, kBk="bk_due_"+anchor;
       if(bk>Date.now()) arr.push({id:sysNid(kBk),title:en?"Backup Required":"مطلوب إنشاء نسخة احتياطية",body:en?"7 days have passed since your last backup.":"مرّ 7 أيام دون حفظ نسخة احتياطية.",schedule:{at:new Date(bk),allowWhileIdle:true},channelId:SYS_CH,smallIcon:"ic_stat_star",largeIcon:"ic_notify_large",iconColor:"#1F6F9A",extra:{key:kBk,kind:"backup",ym:"",itemId:""}});
+      var licKeys=[15,7,3,1];
+      if(licCur && P.cancel) P.cancel({notifications:licKeys.map(function(d){ return {id:sysNid("licrem_"+d)}; })}).catch(function(){}).then(function(){
+        var la=[];
+        if(lx) licKeys.forEach(function(d){
+          var at=new Date(lx-d*864e5); at.setHours(10,0,0,0);
+          if(at.getTime()>Date.now()) la.push({id:sysNid("licrem_"+d),title:en?"Renew your subscription":"تذكير بتجديد الاشتراك",body:en?("Star POS subscription ends in "+d+" day(s)."):(d===1?"ينتهي اشتراك Star POS خلال يوم واحد.":"ينتهي اشتراك Star POS بعد "+d+" أيام."),schedule:{at:at,allowWhileIdle:true},channelId:SYS_CH,smallIcon:"ic_stat_star",largeIcon:"ic_notify_large",extra:{key:"licrem_"+d,kind:"license",ym:"",itemId:""}});
+        });
+        if(la.length) return P.schedule({notifications:la});
+      }).catch(function(){});
       if(arr.length) P.schedule({notifications:arr}).catch(function(){});
     });
   }

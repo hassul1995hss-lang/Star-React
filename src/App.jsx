@@ -122,7 +122,7 @@ export default function App() {
       <svg className="i"><use href="#i-chev"/></svg>
     </button>
     <img id="topShopLogo" className="header-logo" alt="Logo" />
-    <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span></h1>
+    <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span><small className="app-sub" data-i18n="app_sub">نظام نقاط البيع</small></h1>
   </div>
   <div className="hdr-actions">
     <button type="button" id="nN" className="hdr-notif-btn" aria-label="Notifications" title="الإشعارات">
@@ -181,22 +181,23 @@ export default function App() {
   <button type="button" className="home-tile t-nS" data-go="nS">
     <span className="home-ic"><svg className="i"><use href="#i-receipt"/></svg></span>
     <b data-i18n="tab_sales">المبيعات</b>
-    <small data-i18n="home_s">بيع ومصاريف ومرتجعات</small>
+    <span className="hero-row" id="hSalesRow"><span data-i18n="h_today">مبيعات اليوم:</span><strong id="hSales">0</strong><em id="hTrend" dir="ltr" className="hero-trend" style={{display: 'none'}}></em></span>
+    <span className="hero-foot"><small id="hSalesInfo"></small><span className="hero-new" data-i18n="h_new">+ فاتورة جديدة</span></span>
   </button>
   <button type="button" className="home-tile t-nM" data-go="nM">
     <span className="home-ic"><svg className="i"><use href="#i-wrench"/></svg></span>
     <b data-i18n="tab_mnt">الصيانة</b>
-    <small data-i18n="home_m">استلام ومتابعة الأجهزة</small>
+    <small id="hMnt"></small>
   </button>
   <button type="button" className="home-tile t-nD" data-go="nD">
     <span className="home-ic"><svg className="i"><use href="#i-wallet"/></svg></span>
     <b data-i18n="tab_debt">الديون</b>
-    <small data-i18n="home_d">الزبائن والدفعات</small>
+    <small id="hDebt"></small>
   </button>
   <button type="button" className="home-tile t-nI" data-go="nI">
     <span className="home-ic"><svg className="i"><use href="#i-package"/></svg></span>
     <b data-i18n="tab_inv">المخزون</b>
-    <small data-i18n="home_i">الأصناف والكميات</small>
+    <small id="hInv"></small>
   </button>
   <button type="button" className="home-tile t-nR" data-go="nR">
     <span className="home-ic"><svg className="i"><use href="#i-chart"/></svg></span>
@@ -830,7 +831,7 @@ export default function App() {
 <div className="sp" id="sp-app" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_app">التطبيق والترخيص</span></h2></div><div className="card">
     <div className="kv"><span data-i18n="lbl_app_name">اسم البرنامج:</span><b style={{color: 'var(--pri)'}}>Star POS</b></div>
     <div className="kv"><span data-i18n="lbl_app_ver">رقم الإصدار:</span><b id="appVersionTxt" style={{direction: 'ltr', color: 'var(--ok)'}}>v1.0</b></div>
-    <div className="kv"><span data-i18n="lbl_lic_status">حالة الترخيص:</span><b id="val_lic_status_txt" style={{color: 'var(--ok)'}} data-i18n="val_lic_status">نشط </b></div>
+    <div className="kv"><span data-i18n="lbl_lic_status">حالة الترخيص:</span><b id="val_lic_status_txt" style={{color: 'var(--ok)'}}>نشط </b></div>
     <button className="add sec" id="btnOpenActivateModal" style={{marginTop: '10px'}}><svg className="i"><use href="#i-key"/></svg> إدخال أو تجديد مفتاح التفعيل</button>
     <button className="add sec" id="btnViewPolicy" style={{marginTop: '10px'}}><svg className="i"><use href="#i-shield"/></svg><span data-i18n="pol_view">سياسة الخصوصية وشروط الاستخدام</span></button></div></div>
 <div className="sp" id="sp-about" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2 data-i18n="sg_about">حقوق الملكية والتواصل</h2></div>

@@ -1048,13 +1048,12 @@ $("addBtn").onclick=function(){
     var p=parseFloat($("price").value), c=parseFloat($("cost").value)||0, q=Math.max(1,parseInt($("qty").value)||1);
     if(isNaN(p)||p<0){ $("price").focus(); return; }
     var sid=$("stockSel").value, it=sid?(inv.filter(function(i){return String(i.id)===sid})[0]||null):null;
-    if(it){
-      var inCart=cart.filter(function(l){return l.sid===it.id;}).reduce(function(a,l){return a+l.qty;},0);
-      var avail=Math.max(0,it.qty-inCart);
-      if(avail<q){
-        if(!confirm(en?("Available stock is only "+avail+". Continue?"):("الكمية المتوفرة "+avail+" فقط. متابعة؟"))) return;
-      }
+    /* اسم مكتوب يدوياً ويطابق صنفاً واحداً بالمخزون: يُربط به ليُخصم ويُنبَّه */
+    if(!it&&name){
+      var same=inv.filter(function(i){ return normAr(i.name).trim()===normAr(name).trim() && (!catVal||i.cat===catVal); });
+      if(same.length===1) it=same[0];
     }
+    if(it&&!stockOk(it,q)) return;
     cartAdd({sid:it?it.id:null,name:name||catName(catVal),cat:catVal,price:p,cost:c,qty:q});
     $("stockSel").value="";
     if($("itemFind")){ $("itemFind").value=""; updateItemsForSelectedCategory(); if($("stockSel")) $("stockSel").value=""; }
@@ -1128,6 +1127,13 @@ function saleNote(msg){
   saleNote._t=setTimeout(function(){ el.textContent=""; },8000);
 }
 function cartTotal(){ return cart.reduce(function(a,l){ return a+l.price*l.qty; },0); }
+/* تنبيه عند تجاوز الكمية المتوفرة (مع احتساب ما في السلة) */
+function stockOk(it,extra){
+  var inCart=cart.filter(function(l){ return l.sid===it.id; }).reduce(function(a,l){ return a+l.qty; },0);
+  if(inCart+extra<=it.qty) return true;
+  var q=Math.max(0,it.qty);
+  return confirm(isEn()?("Available stock is only "+q+". Continue?"):("الكمية المتوفرة "+q+" فقط. متابعة؟"));
+}
 function cartAdd(x){
   var ex=x.sid?cart.filter(function(l){ return l.sid===x.sid && l.price===x.price && l.cost===x.cost; })[0]:null;
   if(ex) ex.qty+=x.qty; else cart.push(x);
@@ -1143,7 +1149,10 @@ function renderCart(){
       '<div class="ctl"><button class="qb" data-a="m">−</button><b>'+l.qty+'</b><button class="qb" data-a="p">+</button>'+
       '<b class="ok" style="min-width:70px;text-align:end">'+fmt(l.price*l.qty)+'</b><button class="del" aria-label="Remove">'+ic("x")+'</button></div>';
     d.querySelector('[data-a="m"]').onclick=function(){ if(l.qty>1){ l.qty--; renderCart(); } };
-    d.querySelector('[data-a="p"]').onclick=function(){ l.qty++; renderCart(); };
+    d.querySelector('[data-a="p"]').onclick=function(){
+      var it=l.sid?inv.filter(function(i){ return i.id===l.sid; })[0]:null;
+      if(it&&!stockOk(it,1)) return;
+      l.qty++; renderCart(); };
     d.querySelector(".del").onclick=function(){ cart.splice(ix,1); renderCart(); };
     L.appendChild(d);
   });
@@ -1160,6 +1169,13 @@ function nextInvNo(){
 }
 function cartCheckout(){
   if(!cart.length) return;
+  /* فحص أخير قبل البيع: أي صنف في الفاتورة أكثر من المتوفر */
+  var need={}; cart.forEach(function(l){ if(l.sid) need[l.sid]=(need[l.sid]||0)+l.qty; });
+  var over=[];
+  inv.forEach(function(i){
+    if(need[i.id]>i.qty) over.push("• "+i.name+": "+(isEn()?("requested "+need[i.id]+" · available "+Math.max(0,i.qty)):("المطلوب "+need[i.id]+" · المتوفر "+Math.max(0,i.qty))));
+  });
+  if(over.length && !confirm((isEn()?"Quantity exceeds stock:":"الكمية أكبر من المتوفر بالمخزون:")+"\n"+over.join("\n")+"\n\n"+(isEn()?"Complete the sale anyway?":"إتمام البيع رغم ذلك؟"))) return;
   if(!secOn() || $("cartDebt").checked){ cartCheckoutDo(0); return; }
   var tot=cartTotal(); if(!(tot>0)){ cartCheckoutDo(0); return; }
   payOpen(tot,cartCheckoutDo,false);

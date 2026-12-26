@@ -85,10 +85,6 @@ export default function App() {
       </div>
       <h1>Star POS</h1>
       <p data-i18n="lic_tagline">نظام متكامل لإدارة المبيعات والمخزون والصيانة والديون</p>
-      <div className="lic-plats">
-        <span className="lic-plat"><svg viewBox="0 0 24 24" width="16" height="16" fill="#00A4EF"><path d="M3 5.6l7.4-1v7.1H3zM11.5 4.5L21 3.1v8.6h-9.5zM3 12.7h7.4v7.1L3 18.8zM11.5 12.7H21v8.6l-9.5-1.3z"/></svg>Windows</span>
-        <span className="lic-plat"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#3DDC84" d="M6 8h12v9a1 1 0 0 1-1 1h-1v3a1.5 1.5 0 0 1-3 0v-3h-2v3a1.5 1.5 0 0 1-3 0v-3H7a1 1 0 0 1-1-1zM6 7a6 6 0 0 1 12 0zM2 9.5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0zM19 9.5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0z"/><circle cx="9.5" cy="4.2" r=".7" fill="#0f172a"/><circle cx="14.5" cy="4.2" r=".7" fill="#0f172a"/></svg>Android</span>
-      </div>
     </div>
     <div className="lic-card">
       <p id="licStatusDesc" className="lic-desc"></p>
@@ -122,7 +118,7 @@ export default function App() {
       <svg className="i"><use href="#i-chev"/></svg>
     </button>
     <img id="topShopLogo" className="header-logo" alt="Logo" />
-    <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span><small className="app-sub" data-i18n="app_sub">نظام نقاط البيع</small></h1>
+    <h1 id="appTitle"><span id="shopDisplayTitle">Star POS</span></h1>
   </div>
   <div className="hdr-actions">
     <button type="button" id="nN" className="hdr-notif-btn" aria-label="Notifications" title="الإشعارات">
@@ -708,7 +704,6 @@ export default function App() {
   <div className="card" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap'}}>
     <div>
       <h2 style={{margin: '0'}}><svg className="i"><use href="#i-bell"/></svg><span data-i18n="h2_notifs">الإشعارات والتنبيهات</span></h2>
-      <p className="hint" style={{margin: '4px 0 0'}} data-i18n="hint_notifs">اضغط على أي إشعار لإخفائه وتأكيد قراءته.</p>
     </div>
     <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
       <button type="button" className="qb" id="btnClearAllNotifs" style={{display: 'none', width: 'auto', padding: '0 12px', fontSize: '12.5px', color: 'var(--bad)', borderColor: 'color-mix(in srgb,var(--bad) 35%,var(--line))'}} data-i18n="btn_clear_notifs">مسح الكل</button>
@@ -801,7 +796,7 @@ export default function App() {
       <option value="د.ع">دينار عراقي (د.ع)</option>
       <option value="€">يورو (€)</option>
     </select>
-    <p className="hint" data-i18n="desc_currency">تبقى المبيعات القديمة محفوظة بعملتها الأصلية لتفادي أي أخطاء في الصندوق.</p>
+    <p className="hint" data-i18n="desc_currency">اختر العملة قبل بدء التسجيل. تغييرها لاحقاً لا يحوّل المبالغ المسجلة.</p>
     <div className="sg-sub" data-i18n="sg_look">المظهر</div>
     <label data-i18n="lbl_mode">وضع التطبيق:</label>
     <div className="th-modes" id="thModes">
@@ -811,7 +806,6 @@ export default function App() {
     </div>
     <label data-i18n="lbl_theme">الثيم (لون التطبيق):</label>
     <div className="th-grid" id="thGrid"></div>
-    <p className="hint" data-i18n="hint_theme">يُطبَّق الثيم فوراً ويُحفظ تلقائياً على هذا الجهاز.</p>
 </div></div>
 <div className="sp" id="sp-sync" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_sync">النسخ الاحتياطي والمزامنة</span></h2></div><div className="card">
     <p className="hint" style={{marginTop: '0'}} data-i18n="desc_sync">صدّر ملف نسخة احتياطية مشفّرة لحفظ حساباتك أو مشاركتها بين أجهزتك، ثم استوردها عبر «دمج» أو «استبدال».</p>

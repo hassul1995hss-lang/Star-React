@@ -25,7 +25,7 @@ var I18N = {
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
     tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
-    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", app_sub: "نظام نقاط البيع", h_today: "مبيعات اليوم:", h_new: "+ فاتورة جديدة", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
+    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", h_today: "مبيعات اليوم:", h_new: "+ فاتورة جديدة", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
     sg_sec: "العملة الثانوية", sg_sec_d: "عرض الفاتورة بعملة ثانية وسعر الصرف",
     lbl_cart_sec: "بالعملة الثانوية",
@@ -170,11 +170,11 @@ var I18N = {
     lbl_shop_logo: "لوغو المحل (اختر صورة اللوغو):",
     btn_save_shop_profile: "حفظ بيانات المحل ",
     h2_currency: "عملة البرنامج",
-    desc_currency: "اختر العملة المستخدمة في المحل. تبقى المبيعات القديمة محفوظة بعملتها الأصلية لتفادي أي أخطاء في الصندوق.",
+    desc_currency: "اختر العملة قبل بدء التسجيل. تغييرها لاحقاً لا يحوّل المبالغ المسجلة.",
     lbl_curr_symbol: "رمز العملة:",
     btn_save_currency: "حفظ العملة ",
     h2_lang: "لغة التطبيق (Language)",
-    lbl_lang: "اختر لغة واجهة البرنامج / Select Interface Language:",
+    lbl_lang: "لغة التطبيق:",
     h2_app_info: "معلومات التطبيق والإصدار",
     lbl_app_name: "اسم البرنامج:",
     lbl_app_ver: "رقم الإصدار (Version):",
@@ -299,7 +299,7 @@ var I18N = {
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
     tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
-    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", app_sub: "Point of sale system", h_today: "Today:", h_new: "+ New invoice", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
+    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", h_today: "Today:", h_new: "+ New invoice", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
     sg_sec: "Secondary Currency", sg_sec_d: "Show invoices in a second currency with exchange rate",
     lbl_cart_sec: "In secondary currency",
@@ -444,11 +444,11 @@ var I18N = {
     lbl_shop_logo: "Shop Logo (Choose image):",
     btn_save_shop_profile: "Save Shop Details ",
     h2_currency: "App Currency",
-    desc_currency: "Select primary currency symbol. Historical sales records remain securely in their original currency.",
+    desc_currency: "Choose the currency before recording. Changing it later does not convert existing amounts.",
     lbl_curr_symbol: "Currency Symbol:",
     btn_save_currency: "Save Currency ",
     h2_lang: "Interface Language",
-    lbl_lang: "Select Interface Language:",
+    lbl_lang: "App language:",
     h2_app_info: "Application & Version Info",
     lbl_app_name: "App Name:",
     lbl_app_ver: "Version:",
@@ -714,6 +714,13 @@ function _ensureRefIdx(){
       if(!x.adj){ rec.T+=x.price*x.qty; rec.C+=x.cost*x.qty; rec.PT=rec.T-rec.C; }
     }
   }
+  var lineKey={};
+  for(i=0;i<data.length;i++){ x=data[i]; if(x.type==="sale"&&!x.adj) lineKey[x.id]=x.bid!=null?("b"+x.bid):("s"+x.id); }
+  for(i=0;i<data.length;i++){
+    x=data[i]; if(x.type!=="ret"||x.rln==null||x.v!==2) continue; /* المرتجعات القديمة تبقى بحسابها */
+    rec=sale[lineKey[x.rln]]; if(!rec) continue;
+    rec.T-=(x.orig!=null?x.orig:x.price)*x.qty; rec.C-=x.cost*x.qty; rec.PT=rec.T-rec.C;
+  }
   for(i=0;i<debts.length;i++){
     d=debts[i]; if(!d.ref) continue;
     (byRef[d.ref]=byRef[d.ref]||[]).push(d);
@@ -735,7 +742,7 @@ function debtAdj(ids,o){
   var r={s:0,m:0};
   debts.forEach(function(d){
     var f=dCalc(d); if(!f) return;
-    var key=d.kind==="mnt"?"m":"s", P0=f.T-d.amt, R0=dRec(f,P0);
+    var key=d.kind==="mnt"?"m":"s", P0=f.T-(d.amt-(d.off||0)), R0=dRec(f,P0);
     if(ids[f.eid]) r[key]-=(f.PT-R0);
     var K=P0;
     (d.pays||[]).slice().sort(function(a,b){ return a.id-b.id; }).forEach(function(p){
@@ -1015,10 +1022,25 @@ $("addBtn").onclick=function(){
     }
     /* نفس سعر وتكلفة البيع الأصلي، وبتاريخ الفاتورة */
     p=rLn.price; c=rLn.cost; rDate=lines[0].date;
+    /* الحسم على الفاتورة يوزَّع على أصنافها: يُرجع ما دُفع فعلاً */
+    var orig=p, goods=0, disc=0;
+    if(rLn.bid) data.forEach(function(e){
+      if(e.type!=="sale"||e.bid!==rLn.bid) return;
+      if(!e.adj) goods+=e.price*e.qty; else if(e.price<0) disc-=e.price;
+    });
+    if(disc>0&&goods>0) p=Math.round(orig*Math.max(0,goods-disc)/goods*10000)/10000;
+    /* فاتورة بالدين: يُخصم المرتجع من الدين أولاً والباقي يُعاد نقداً */
+    var refK=rLn.bid?("b"+rLn.bid):("s"+rLn.id), off=0, offs=[], left=Math.round(p*q*10000)/10000;
+    dFor(refK).forEach(function(d){
+      var take=Math.min(left,dRem(d)); if(!(take>0)) return;
+      d.off=Math.round(((d.off||0)+take)*10000)/10000; d.upd=Date.now();
+      offs.push([d.id,take]); off=Math.round((off+take)*10000)/10000; left=Math.round((left-take)*10000)/10000;
+    });
     rNote=(en?("Invoice #"+rInv):("فاتورة #"+rInv))+(rNote?" · "+rNote:"");
     rMsg=en?("Return recorded on the invoice date "+rDate+"."):("سُجّل المرتجع بتاريخ الفاتورة "+rDate+".");
+    if(off>0) rMsg+=en?(" Deducted from debt: "+fmt(off)+" · Cash back: "+fmt(left)):(" خُصم من الدين: "+fmt(off)+" · يُعاد نقداً: "+fmt(left));
     if(it){ if(k==="back") it.qty+=q; else it.dmg=(it.dmg||0)+q; }
-    data.push({id:Date.now(),date:rDate,type:"ret",name:name||catVal,cat:catVal,price:p,cost:c,qty:q,kind:k,note:rNote,sid:it?it.id:null,rino:rInv||undefined,rln:rLn?rLn.id:undefined,curr:curSymbol});
+    data.push({id:Date.now(),date:rDate,type:"ret",name:name||catVal,cat:catVal,price:p,cost:c,qty:q,kind:k,note:rNote,sid:it?it.id:null,rino:rInv||undefined,rln:rLn?rLn.id:undefined,orig:orig!==p?orig:undefined,off:off||undefined,offs:offs.length?offs:undefined,v:2,curr:curSymbol});
     if(rMsg){ var tt=document.createElement("div"); tt.textContent=rMsg; tt.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:99998;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:88vw;text-align:center"; document.body.appendChild(tt); setTimeout(function(){ tt.remove(); },3200); }
     $("stockSel").value=""; $("inote").value=""; if($("retInv")) $("retInv").value=""; if($("itemFind")){$("itemFind").value="";} updateItemsForSelectedCategory();
   } else if(mode==="sale"){
@@ -1055,11 +1077,32 @@ $("qty").addEventListener("keydown",function(e){
   if(e.key==="Enter" && mode==="sale"){ e.preventDefault(); $("addBtn").click(); }
 });
 
+/* إلغاء أثر خصم المرتجع من الدين */
+function undoOff(r){
+  (r.offs||[]).forEach(function(o){
+    var d=debts.filter(function(x){ return x.id===o[0]; })[0]; if(!d) return;
+    d.off=Math.max(0,Math.round(((d.off||0)-o[1])*10000)/10000); d.upd=Date.now();
+  });
+}
+/* عند حذف بيع: تُحذف مرتجعاته ويُعكس أثرها على المخزون */
+function dropReturns(lines){
+  var ids={}; lines.forEach(function(l){ if(l.type==="sale"&&!l.adj) ids[l.id]=1; });
+  var R=data.filter(function(x){ return x.type==="ret"&&x.rln!=null&&ids[x.rln]; });
+  if(!R.length) return;
+  R.forEach(function(r){
+    var it=r.sid?inv.filter(function(i){ return i.id===r.sid; })[0]:null;
+    if(it){ if(r.kind==="back") it.qty-=r.qty; else it.dmg=Math.max(0,(it.dmg||0)-r.qty); }
+    tomb[r.id]=Date.now();
+  });
+  data=data.filter(function(x){ return R.indexOf(x)<0; });
+}
+
 function del(id){
   var confirmMsg = (currentLang==="en") ? "Delete this transaction?" : "حذف هذه العملية؟";
   if(!confirm(confirmMsg)) return;
   var e=data.filter(function(x){return x.id===id})[0];
-  if(e&&e.type==="sale"&&!e.bid) archMarkDel([e]);
+  if(e&&e.type==="sale"&&!e.bid){ archMarkDel([e]); dropReturns([e]); }
+  if(e&&e.type==="ret") undoOff(e);
   if(e&&e.sid){
     var it=inv.filter(function(i){return i.id===e.sid})[0];
     if(it){
@@ -1232,6 +1275,7 @@ function delInv(bid){
     if(e.sid){ var it=inv.filter(function(i){ return i.id===e.sid; })[0]; if(it) it.qty+=e.tk||0; }
     tomb[e.id]=Date.now();
   });
+  dropReturns(L);
   data=data.filter(function(x){ return x.bid!==bid; });
   dRemove("b"+bid);
   save(); renderAll();
@@ -1247,7 +1291,7 @@ function invData0(lines){
   var rem=ds.reduce(function(a,x){ return a+dRem(x); },0);
   return {
     no:f.ino?String(f.ino):String(f.id).slice(-6), date:f.date, time:pad(d.getHours())+":"+pad(d.getMinutes()),
-    cust:f.cust||"", curr:f.curr||curSymbol, total:tot, hasDebt:ds.length>0, rem:rem, paid:dRound(tot-rem),
+    cust:f.cust||"", curr:f.curr||curSymbol, total:tot, hasDebt:ds.length>0, rem:rem, paid:dRound(Math.max(0,tot-rem-ds.reduce(function(a,x){ return a+(x.off||0); },0))),
     lines:lines.map(function(l){ return {name:(isAdjE(l)?(isEn()?"Discount":"حسم"):l.name),qty:l.qty,price:l.price}; }),
     sec:(f.sr>0&&f.ss&&f.ss!==(f.curr||curSymbol))?{r:f.sr,s:f.ss}:((f.sr===undefined&&secOn())?{r:secCfg.rate,s:secCfg.sym}:null)
   };
@@ -1635,17 +1679,21 @@ function renderHome(){
   var put=function(id,v){ var el=$(id); if(el) el.textContent=v; };
   /* وضع العامل: لا مبالغ ولا نسب على الشاشة الرئيسية */
   if($("hSalesRow")) $("hSalesRow").style.display=wk?"none":"";
-  var sales=data.filter(function(e){ return e&&e.type==="sale"&&e.date===td; }), bills={};
-  sales.forEach(function(e){ bills[e.bid||("s"+e.id)]=1; });
+  /* نفس نطاق شاشة المبيعات: منذ آخر إغلاق للصندوق */
+  var shift=getActiveShiftData(td), bills={};
+  shift.forEach(function(e){ if(e.type==="sale"&&!e.adj) bills[e.bid||("s"+e.id)]=1; });
   var n=Object.keys(bills).length;
   put("hSalesInfo", wk ? (en?"Sales, expenses, returns":"بيع ومصاريف ومرتجعات") : (en?(n+" invoices today"):("فواتير اليوم: "+n)));
   var trend=$("hTrend");
   if(!wk){
-    put("hSales", fmt(sums(td).s));
+    var cur=sums(td), amount=cur.s-cur.rt;
+    put("hSales", fmt(amount));
     var d=new Date(); d.setDate(d.getDate()-1);
     var yd=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-    var net=function(day){ var r=calc(data.filter(function(e){ return e&&e.date===day; })); return r.s-r.rt; };
-    var y=net(yd), p=y>0?Math.round((net(td)-y)/y*1000)/10:null;
+    var r=calc(dateIdx()[yd]||[]), y=r.s-r.rt;
+    /* بعد إغلاق الصندوق اليوم تكون الأرقام جزءاً من اليوم فلا تصح المقارنة */
+    var closed=currentShiftStart>0 && ymd(new Date(currentShiftStart))===td;
+    var p=(y>0&&!closed)?Math.round((amount-y)/y*1000)/10:null;
     trend.style.display=p===null?"none":"";
     if(p!==null){ trend.textContent=(p>=0?"▲ +":"▼ ")+p+"%"; trend.className="hero-trend"+(p<0?" down":""); }
   } else { put("hSales",""); trend.textContent=""; trend.style.display="none"; }
@@ -2355,7 +2403,7 @@ function renderStats(){
     if(mv[m-1]>0&&(best<0||mv[m-1]>mv[best])) best=m-1;
   }
   var yr=calc(yAll,{lo:y+"-01-01",hi:y+"-12-31",sec:"g"}), cl=function(v){ return v>=0?"ok":"bad"; };
-  $("stHint").textContent=en?"Tap a bar to see its details. Profit uses the same method as the Reports tab.":"اضغط على أي عمود لعرض تفاصيله. الربح محسوب بنفس طريقة تبويب الجرد.";
+  $("stHint").textContent=en?"Tap a bar to see its details.":"اضغط على أي عمود لعرض تفاصيله.";
   $("stGrid").innerHTML=
     stCard(en?"Net profit (year)":"صافي ربح السنة",fmt(yr.tn),cl(yr.tn),1)+
     stCard(en?"Revenue (year)":"إيرادات السنة",fmt(yr.s-yr.rt+yr.ms))+
@@ -2478,14 +2526,7 @@ function bkInfo(){
   el.textContent=(currentLang==="en")?("Last backup: "+tVal.slice(0,10)+(days>0?" ("+days+" days ago)":" (Today)")):("آخر حفظ: "+tVal.slice(0,10)+(days>0?" (قبل "+days+" يوم)":" (اليوم)"));
   el.className=days>7?"low":"";
 }
-function dbStatInfo(){
-  var p=$("bkLast"); if(!p) return;
-  var e=$("dbStat");
-  if(!e){ e=document.createElement("p"); e.id="dbStat"; e.style.cssText="margin:4px 0 0;font-size:12px;color:var(--mut)"; p.parentNode.insertBefore(e,p.nextSibling); }
-  var s=StarDB.status(), en=(currentLang==="en");
-  e.textContent=(en?"Storage: ":"التخزين: ")+(s.mode==="sqlite"?"SQLite":(s.mode==="idb"?"IndexedDB":(en?"localStorage (fallback)":"localStorage (احتياطي)")))+" · "+data.length+(en?" records · ":" سجل · ")+inv.length+(en?" items":" صنف");
-}
-var _bkInfo0=bkInfo; bkInfo=function(){ _bkInfo0(); dbStatInfo(); };
+
 bkInfo();
 
 var CAP=window.Capacitor, FS=(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform())?CAP.Plugins.Filesystem:null;
@@ -2769,7 +2810,7 @@ $("impRep").onclick=function(){
 /* ===================== الديون ===================== */
 function dRound(n){ return Math.round(n*100)/100; }
 function dPaid(d){ return (d.pays||[]).reduce(function(a,p){ return a+p.amt; },0); }
-function dRem(d){ var r=Math.round((d.amt-dPaid(d))*10000)/10000; return r<0.00005?0:r; }
+function dRem(d){ var r=Math.round((d.amt-(d.off||0)-dPaid(d))*10000)/10000; return r<0.00005?0:r; }
 function dFor(ref){ return ref?(_ensureRefIdx().byRef[ref]||[]):[]; }
 function dRemFor(ref){ return dFor(ref).reduce(function(a,d){ return a+dRem(d); },0); }
 function dAdd(o){
@@ -2813,7 +2854,7 @@ function renderDebts(){
       var r=dRem(d), pays=(d.pays||[]).map(function(p){ return '<span>'+esc(ymd(new Date(p.id)))+' · +'+num(p.amt)+'</span>'; }).join("");
       return '<div class="drow"><div class="dr-h"><span><span class="dbadge '+(d.kind==="mnt"?"m":"s")+'">'+(d.kind==="mnt"?(en?"Repair":"صيانة"):(en?"Sales":"مبيعات"))+'</span> '+esc(d.desc||d.note||(en?"Previous debt":"دين سابق"))+'</span>'+
         '<button class="del" data-del="'+d.id+'" aria-label="Delete">'+ic("x")+'</button></div>'+
-        '<small>'+esc(d.date)+' · '+(en?"Original ":"الأصلي ")+num(d.amt)+' · '+(en?"Paid ":"المدفوع ")+num(dPaid(d))+' · <b class="'+(r>0?"bad":"ok")+'">'+(r>0?((en?"Remaining ":"المتبقي ")+fmt(r)):(en?"Settled":"مسدّد"))+'</b></small>'+
+        '<small>'+esc(d.date)+' · '+(en?"Original ":"الأصلي ")+num(d.amt)+' · '+(en?"Paid ":"المدفوع ")+num(dPaid(d))+(d.off?' · '+(en?"Returned ":"مرتجع ")+num(d.off):'')+' · <b class="'+(r>0?"bad":"ok")+'">'+(r>0?((en?"Remaining ":"المتبقي ")+fmt(r)):(en?"Settled":"مسدّد"))+'</b></small>'+
         (d.note&&d.desc?'<small>'+esc(d.note)+'</small>':'')+dCapLine(d,en)+(pays?'<div class="dpays">'+pays+'</div>':'')+'</div>';
     }).join("");
     card.innerHTML='<div class="dc-h"><div><b>'+esc(g.name||"-")+'</b>'+(g.phone?'<small style="display:block;direction:ltr;text-align:start">'+esc(g.phone)+'</small>':'<small style="display:block;color:var(--bad)">'+(en?"No phone number":"لا يوجد رقم هاتف")+'</small>')+'</div><b class="'+(g.rem>0?"bad":"ok")+'" style="font-size:18px">'+fmt(g.rem)+'</b></div>'+rows+
@@ -2886,7 +2927,7 @@ $("dPayOk").onclick=function(){
     var al=adj;
     pool.forEach(function(d){
       if(al<=0.00005) return;
-      var rm=Math.max(0,r4(d.amt-dPaid(d))); if(rm<=0) return;
+      var rm=dRem(d); if(rm<=0) return;
       var take=Math.min(al,rm);
       d.pays=d.pays||[]; d.pays.push({id:now+(k++),amt:r4(take),adj:1}); d.upd=Date.now(); al=r4(al-take); lastD=d;
     });
@@ -3552,6 +3593,7 @@ if($("btnSaveShopProfile")){
 /* ===== إعدادات العملة بدون سعر صرف ===== */
 $("selCurrency").value = curSymbol;
 $("selCurrency").onchange = function(){
+  if((data.length||debts.length) && !confirm(isEn()?"Changing the currency only changes the symbol: existing amounts are NOT converted (100 "+curSymbol+" will show as 100 "+$("selCurrency").value+"). Continue?":"تغيير العملة يبدّل الرمز فقط ولا يحوّل المبالغ المسجلة (100 "+curSymbol+" ستظهر 100 "+$("selCurrency").value+"). متابعة؟")){ $("selCurrency").value=curSymbol; return; }
   curSymbol = $("selCurrency").value;
   try {
     localStorage.setItem("star_curr_sym", curSymbol);
@@ -3594,7 +3636,9 @@ function shiftCash(){
     if(d.ref && d.id>=base) dn+=d.amt;
     (d.pays||[]).forEach(function(p){ if(p.id>=base && !p.adj) dp+=p.amt; });
   });
-  return {s:k.s,rt:k.rt,x:k.x,m:cm,dn:dn,dp:dp,net:k.s-k.rt-k.x+cm-dn+dp};
+  var off=0; L.forEach(function(e){ if(e.type==="ret") off+=e.off||0; });
+  var rt=k.rt-off; /* المرتجع النقدي فقط */
+  return {s:k.s,rt:rt,x:k.x,m:cm,dn:dn,dp:dp,net:k.s-rt-k.x+cm-dn+dp};
 }
 $("btnOpenCloseRegister").onclick = function(){
   if(WK.on && !(WK.perms && WK.perms.reg)){ wkDeny(); return; }

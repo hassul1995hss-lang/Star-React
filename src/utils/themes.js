@@ -1,5 +1,5 @@
 /* خلفيات موحدة هادئة: كريمي دافئ نهاراً ورمادي داكن ليلاً، ويختلف لون التمييز فقط */
-const LIGHT = { bg: '#f6f4ef', card: '#fffdf9', card2: '#f8f6f1', line: '#e8e3d8', mut: '#6f6b62' };
+const LIGHT = { bg: '#f1eee6', card: '#ffffff', card2: '#f7f5ef', line: '#e2ddd0', mut: '#55524a' };
 const DARK = { bg: '#121518', card: '#1b1f24', card2: '#16191d', line: '#2a3037', mut: '#959da6' };
 
 export const THEMES = [
@@ -7,57 +7,57 @@ export const THEMES = [
     id: 'classic',
     ar: 'أزرق',
     en: 'Blue',
-    l: { pri: '#40618f', pri2: '#a9bddb', ...LIGHT },
-    d: { pri: '#56779f', pri2: '#a3bbdc', ...DARK },
+    l: { pri: '#2862b0', pri2: '#a9bddb', ...LIGHT },
+    d: { pri: '#4a7cc0', pri2: '#a3bbdc', ...DARK },
   },
   {
     id: 'emerald',
     ar: 'أخضر',
     en: 'Green',
-    l: { pri: '#3d7250', pri2: '#a9ccb4', ...LIGHT },
-    d: { pri: '#55875f', pri2: '#a8cbaf', ...DARK },
+    l: { pri: '#1b7a47', pri2: '#a9ccb4', ...LIGHT },
+    d: { pri: '#3f945f', pri2: '#a8cbaf', ...DARK },
   },
   {
     id: 'purple',
     ar: 'بنفسجي',
     en: 'Violet',
-    l: { pri: '#66598a', pri2: '#c0b7da', ...LIGHT },
-    d: { pri: '#7a6da0', pri2: '#bfb3da', ...DARK },
+    l: { pri: '#6a48b8', pri2: '#c0b7da', ...LIGHT },
+    d: { pri: '#8566c8', pri2: '#bfb3da', ...DARK },
   },
   {
     id: 'rose',
     ar: 'توتي',
     en: 'Berry',
-    l: { pri: '#8c5468', pri2: '#d9b4c1', ...LIGHT },
-    d: { pri: '#9f687c', pri2: '#d9b0bf', ...DARK },
+    l: { pri: '#ad3d6b', pri2: '#d9b4c1', ...LIGHT },
+    d: { pri: '#bd5a82', pri2: '#d9b0bf', ...DARK },
   },
   {
     id: 'orange',
     ar: 'طيني',
     en: 'Terracotta',
-    l: { pri: '#94583f', pri2: '#ddbaa8', ...LIGHT },
-    d: { pri: '#a56c52', pri2: '#dcb6a2', ...DARK },
+    l: { pri: '#b8531f', pri2: '#ddbaa8', ...LIGHT },
+    d: { pri: '#c06a3c', pri2: '#dcb6a2', ...DARK },
   },
   {
     id: 'teal',
     ar: 'فيروزي',
     en: 'Teal',
-    l: { pri: '#2f6f6a', pri2: '#9dc4bc', ...LIGHT },
-    d: { pri: '#4f857b', pri2: '#8fb8ad', ...DARK },
+    l: { pri: '#0f7a70', pri2: '#9dc4bc', ...LIGHT },
+    d: { pri: '#2f9486', pri2: '#8fb8ad', ...DARK },
   },
   {
     id: 'graphite',
     ar: 'رمادي',
     en: 'Slate',
-    l: { pri: '#525b66', pri2: '#b6bec8', ...LIGHT },
-    d: { pri: '#6b7682', pri2: '#b4bfcb', ...DARK },
+    l: { pri: '#3f5574', pri2: '#b6bec8', ...LIGHT },
+    d: { pri: '#637a99', pri2: '#b4bfcb', ...DARK },
   },
   {
     id: 'gold',
     ar: 'ذهبي',
     en: 'Gold',
-    l: { pri: '#7d6630', pri2: '#d6c592', ...LIGHT },
-    d: { pri: '#8f7a45', pri2: '#d4c28c', ...DARK },
+    l: { pri: '#93700a', pri2: '#d6c592', ...LIGHT },
+    d: { pri: '#a3851f', pri2: '#d4c28c', ...DARK },
   },
 ];
 

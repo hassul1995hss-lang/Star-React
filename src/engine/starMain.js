@@ -1164,6 +1164,8 @@ function renderCart(){
 }
 function nextInvNo(){
   var n=0; try{ n=parseInt(localStorage.getItem("star_inv_no"))||0; }catch(e){}
+  /* بعد استيراد نسخة: نتابع من أعلى رقم موجود حتى لا تتكرر الأرقام */
+  data.forEach(function(e){ var v=parseInt(e.ino,10); if(v>n) n=v; });
   n++; try{ localStorage.setItem("star_inv_no",String(n)); }catch(e){}
   return n;
 }

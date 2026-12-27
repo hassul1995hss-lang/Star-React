@@ -1,4 +1,5 @@
 import initSqlJs from 'sql.js';
+import { importLegacy } from './legacyImport.js';
 
 /* ===== StarDB (SQLite Edition via sql.js) =====
    - واجهة متزامنة شبيهة بـ localStorage (getItem/setItem/removeItem) فوق ذاكرة مؤقتة،
@@ -756,7 +757,15 @@ import initSqlJs from 'sql.js';
         );
       }
     }
-  })();
+  })().then(async () => {
+    if (status.degraded) return;
+    try {
+      await importLegacy(api);
+    } catch (e) {
+      status.error = String((e && e.message) || e);
+      warn('⚠ تعذّر نقل بيانات النسخة السابقة. لا تحذف التطبيق ولا تُدخل بيانات جديدة، وأعد تشغيله.');
+    }
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flush();

@@ -175,7 +175,7 @@ jobs:
 
       - name: Configure Manifest & Build Release APK
         run: |
-          RUN_NUM=$(( ${{ github.run_number }} + 21 ))
+          RUN_NUM=$(( ${{ github.run_number }} + 40 ))
           VER_CODE=$(( RUN_NUM + 100 ))
           MAJOR=$(( (RUN_NUM - 1) / 10 + 1 ))
           MINOR=$(( (RUN_NUM - 1) % 10 ))
@@ -267,7 +267,7 @@ jobs:
       - name: Configure Tauri v2 Project (Rust + SQLite + MachineGuid + Version + Icons)
         shell: bash
         run: |
-          RUN_NUM=$(( ${{ github.run_number }} + 21 ))
+          RUN_NUM=$(( ${{ github.run_number }} + 40 ))
           MAJOR=$(( (RUN_NUM - 1) / 10 + 1 ))
           MINOR=$(( (RUN_NUM - 1) % 10 ))
           VER="${MAJOR}.${MINOR}.0"
@@ -501,7 +501,7 @@ jobs:
 
       - name: Compute Version
         run: |
-          RUN_NUM=$(( ${{ github.run_number }} + 21 ))
+          RUN_NUM=$(( ${{ github.run_number }} + 40 ))
           MAJOR=$(( (RUN_NUM - 1) / 10 + 1 ))
           MINOR=$(( (RUN_NUM - 1) % 10 ))
           echo "APP_VER=v${MAJOR}.${MINOR}" >> "$GITHUB_ENV"

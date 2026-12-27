@@ -220,9 +220,9 @@ h1{
 }
 .hdr-notif-btn:active{transform:scale(.94)}
 .hdr-notif-btn.has-notifs{
-  border-color:color-mix(in srgb,var(--bad) 36%,var(--line));
-  background:color-mix(in srgb,var(--bad) 7%,var(--card));
-  color:var(--bad);
+  border-color:transparent;box-shadow:none;
+  background:color-mix(in srgb,var(--accent) 12%,var(--card));
+  color:var(--accent);
 }
 .hdr-notif-btn.on{
   background:var(--pri);
@@ -381,14 +381,13 @@ h1{
   height:18px;
   padding:0 5px;
   border-radius:999px;
-  background:linear-gradient(135deg,var(--bad),var(--bad2));
-  color:#fff;
+  background:var(--accent);
+  color:var(--on-accent);
   font-size:10.5px;
   font-weight:800;
   line-height:18px;
   text-align:center;
-  box-shadow:0 2px 7px rgba(220,38,38,.48);
-  border:1.5px solid var(--card);
+  border:2px solid var(--card);
   pointer-events:none;
 }
 
@@ -807,12 +806,14 @@ tbody tr:hover td{background:color-mix(in srgb,var(--pri) 4%,transparent)}
   color:var(--ok);border-radius:var(--r-sm);
   padding:8px 12px;margin:0 0 8px;font-size:13px;font-weight:700;
 }
-#bkMsg{
-  position:sticky;top:6px;z-index:20;
-  background:var(--card);border:1.5px solid var(--ok);
-  border-radius:var(--r-md);padding:9px 13px;
-  box-shadow:var(--sh-md);font-weight:600;
+#starToast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:100000;
+  width:max-content;max-width:88vw;padding:12px 18px;border-radius:14px;
+  background:#1f2328;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .2s,transform .2s,visibility .2s;
 }
+#starToast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* ===== الديون ===== */
 .dcard{padding:12px 13px}

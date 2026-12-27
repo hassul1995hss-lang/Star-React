@@ -178,6 +178,7 @@ export default function App() {
     <span className="home-ic"><svg className="i"><use href="#i-receipt"/></svg></span>
     <b data-i18n="tab_sales">المبيعات</b>
     <span className="hero-row" id="hSalesRow"><span data-i18n="h_today">مبيعات اليوم:</span><strong id="hSales">0</strong><em id="hTrend" dir="ltr" className="hero-trend" style={{display: 'none'}}></em></span>
+    <span className="hero-spark" id="hSpark" aria-hidden="true" style={{display: 'none'}}></span>
     <span className="hero-foot"><small id="hSalesInfo"></small><span className="hero-new" data-i18n="h_new">+ فاتورة جديدة</span></span>
   </button>
   <button type="button" className="home-tile t-nM" data-go="nM">

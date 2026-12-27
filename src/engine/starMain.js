@@ -1700,7 +1700,8 @@ function renderHome(){
   shift.forEach(function(e){ if(e.type==="sale"&&!e.adj) bills[e.bid||("s"+e.id)]=1; });
   var n=Object.keys(bills).length;
   put("hSalesInfo", wk ? (en?"Sales, expenses, returns":"بيع ومصاريف ومرتجعات") : (en?(n+" invoices today"):("فواتير اليوم: "+n)));
-  var trend=$("hTrend");
+  var trend=$("hTrend"), spark=$("hSpark");
+  if(spark) spark.style.display="none";
   if(!wk){
     var cur=sums(td), amount=cur.s-cur.rt;
     put("hSales", fmt(amount));
@@ -1712,6 +1713,20 @@ function renderHome(){
     var p=(y>0&&!closed)?Math.round((amount-y)/y*1000)/10:null;
     trend.style.display=p===null?"none":"";
     if(p!==null){ trend.textContent=(p>=0?"▲ +":"▼ ")+p+"%"; trend.className="hero-trend"+(p<0?" down":""); }
+    /* رسم مبيعات آخر 7 أيام (للعرض فقط) */
+    if(spark){
+      var vals=[];
+      for(var i=6;i>0;i--){
+        var dd=new Date(); dd.setDate(dd.getDate()-i);
+        var c7=calc(dateIdx()[ymd(dd)]||[]); vals.push(Math.max(0,c7.s-c7.rt));
+      }
+      vals.push(Math.max(0,amount));
+      var max=Math.max.apply(null,vals);
+      if(max>0){
+        spark.style.display="";
+        spark.innerHTML=vals.map(function(v){ return '<i style="height:'+Math.max(8,Math.round(v/max*100))+'%"></i>'; }).join("");
+      }
+    }
   } else { put("hSales",""); trend.textContent=""; trend.style.display="none"; }
   var work=0, ready=0;
   rep.forEach(function(x){ if(x.status==="received"||x.status==="working") work++; else if(x.status==="ready") ready++; });
@@ -4125,7 +4140,7 @@ if($("btnViewPolicy")) $("btnViewPolicy").onclick=function(){ showPolicy(false);
 
 /* ===== واجهة المظهر والثيمات ===== */
 function renderThemeUI(){
-  var en=(currentLang==="en"), mode=themeGet("star_theme_mode","auto"), acc=themeGet("star_theme_accent","classic");
+  var en=(currentLang==="en"), mode=themeGet("star_theme_mode","auto"), acc=themeGet("star_theme_accent","teal");
   var dark=(themeResolve()==="dark");
   document.querySelectorAll("#thModes button").forEach(function(b){ b.className=(b.getAttribute("data-m")===mode)?"on":""; });
   var g=$("thGrid"); if(!g) return;

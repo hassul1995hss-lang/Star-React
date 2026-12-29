@@ -164,7 +164,7 @@ export default function App() {
 
 <div className="tabs" id="navTabs">
   <button id="nH" className="on"><svg className="i"><use href="#i-home"/></svg><span data-i18n="tab_home">الرئيسية</span></button>
-  <button id="nS"><svg className="i"><use href="#i-receipt"/></svg><span data-i18n="tab_sales">المبيعات</span></button>
+  <button id="nS"><svg className="i"><use href="#i-receipt"/></svg><span data-i18n="tab_cash">الكاشير</span></button>
   <button id="nM"><svg className="i"><use href="#i-wrench"/></svg><span data-i18n="tab_mnt">الصيانة</span></button>
   <button id="nD"><svg className="i"><use href="#i-wallet"/></svg><span data-i18n="tab_debt">الديون</span></button>
   <button id="nI"><svg className="i"><use href="#i-package"/></svg><span data-i18n="tab_inv">المخزون</span></button>
@@ -179,7 +179,12 @@ export default function App() {
     <b data-i18n="tab_sales">المبيعات</b>
     <span className="hero-row" id="hSalesRow"><span data-i18n="h_today">مبيعات اليوم:</span><strong id="hSales">0</strong><em id="hTrend" dir="ltr" className="hero-trend" style={{display: 'none'}}></em></span>
     <span className="hero-spark" id="hSpark" aria-hidden="true" style={{display: 'none'}}></span>
-    <span className="hero-foot"><small id="hSalesInfo"></small><span className="hero-new" data-i18n="h_new">+ فاتورة جديدة</span></span>
+    <span className="hero-foot"><small id="hSalesInfo"></small><span className="hero-new" data-i18n="h_new">إحصائيات اليوم</span></span>
+  </button>
+  <button type="button" className="home-tile t-new" data-go="nS" data-inv="1">
+    <span className="home-ic"><svg className="i"><use href="#i-cart"/></svg></span>
+    <b data-i18n="tab_cash">الكاشير</b>
+    <small data-i18n="tile_new_s">بيع · مرتجع · مصروف</small>
   </button>
   <button type="button" className="home-tile t-nM" data-go="nM">
     <span className="home-ic"><svg className="i"><use href="#i-wrench"/></svg></span>
@@ -210,7 +215,7 @@ export default function App() {
 
 {/* 1. شاشة المبيعات */}
 <div id="vSales" style={{display: 'none'}}>
-<div className="card"><label style={{marginTop: '0'}} data-i18n="lbl_date">التاريخ</label><input type="date" id="day" /></div>
+<div className="card" id="dayCard"><h2 data-i18n="h2_day_stats">إحصائيات اليوم</h2><label style={{marginTop: '0'}} data-i18n="lbl_date">التاريخ</label><input type="date" id="day" /></div>
 
 <div className="grid" id="salesStats" style={{marginBottom: '12px'}}>
   <div className="stat"><small data-i18n="st_sales_v">قيمة المبيعات</small><b id="sSales">0</b></div>
@@ -221,7 +226,7 @@ export default function App() {
   <div style={{display: 'none'}} aria-hidden="true"><b id="sCost">0</b><b id="sGross">0</b><b id="sExp">0</b><b id="sRet">0</b><b id="sDmg">0</b></div>
 </div>
 
-<div className="card">
+<div className="card" id="saleCard">
   <div className="tabs">
     <button id="tSale" className="on" data-i18n="btn_sale_tab">+ عملية بيع</button>
     <button id="tExp" data-i18n="btn_exp_tab">+ مصروف</button>
@@ -318,8 +323,8 @@ export default function App() {
   </div>
 </div>
 
-<div className="card"><h2 data-i18n="h2_today_ops">عمليات اليوم (الوردية الحالية)</h2><p id="saleMsg"></p><div id="list"></div></div>
-<div className="card prf"><h2 data-i18n="h2_last7">آخر 7 أيام</h2><div className="scroll"><table id="hist"></table></div><p className="hint" id="histHint" style={{margin: '8px 0 0'}}></p></div>
+<div className="card" id="opsCard"><h2 data-i18n="h2_today_ops">عمليات اليوم (الوردية الحالية)</h2><p id="saleMsg"></p><div id="list"></div></div>
+<div className="card prf" id="histCard"><h2 data-i18n="h2_last7">آخر 7 أيام</h2><div className="scroll"><table id="hist"></table></div><p className="hint" id="histHint" style={{margin: '8px 0 0'}}></p></div>
 </div>
 
 {/* 2. شاشة المخزون */}

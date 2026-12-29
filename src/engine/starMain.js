@@ -25,7 +25,7 @@ var I18N = {
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
     tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
-    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", h_today: "مبيعات اليوم:", h_new: "+ فاتورة جديدة", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
+    tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", h_today: "مبيعات اليوم:", h_new: "إحصائيات اليوم", tab_cash: "الكاشير", h2_day_stats: "إحصائيات اليوم", tile_new_s: "بيع · مرتجع · مصروف", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
     sg_sec: "العملة الثانوية", sg_sec_d: "عرض الفاتورة بعملة ثانية وسعر الصرف",
     lbl_cart_sec: "بالعملة الثانوية",
@@ -299,7 +299,7 @@ var I18N = {
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
     tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
-    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", h_today: "Today:", h_new: "+ New invoice", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
+    tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", h_today: "Today:", h_new: "Today's stats", tab_cash: "Cashier", h2_day_stats: "Daily stats", tile_new_s: "Sale · Return · Expense", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
     sg_sec: "Secondary Currency", sg_sec_d: "Show invoices in a second currency with exchange rate",
     lbl_cart_sec: "In secondary currency",
@@ -1760,12 +1760,14 @@ function setView(v){
   if(v==="b") settingsMenu();
   else document.body.classList.remove("in-settings-sub");
   document.body.classList.toggle("in-subpage", v==="b"||v==="n"||v==="d");
+  document.body.classList.remove("day-stats");
   [["s","vSales","nS"],["m","vMnt","nM"],["d","vDebt","nD"],["i","vInv","nI"],["r","vRep","nR"],["n","vNotif","nN"],["b","vBak","nB"],["h","vHome","nH"]].forEach(function(a){
     $(a[1]).style.display=v===a[0]?"":"none";
     $(a[2]).classList.toggle("on", v===a[0]);
   });
   if($("nN")) $("nN").setAttribute("aria-pressed", v==="n" ? "true" : "false");
   if($("nB")) $("nB").setAttribute("aria-pressed", v==="b" ? "true" : "false");
+  if(v==="s" && $("day") && $("day").value!==today()){ $("day").value=today(); $("day").dispatchEvent(new Event("change",{bubbles:true})); }
   if(v==="h") renderHome();
   else if(v==="s"){ render(); updateItemsForSelectedCategory(); renderCart(); }
   else if(v==="d") renderDebts();
@@ -1801,7 +1803,15 @@ $("nB").onclick=function(){ setView("b"); };
 $("nH").onclick=function(){ setView("h"); };
 if($("appTitle")) $("appTitle").onclick=function(){ setView("h"); };
 document.querySelectorAll("#vHome [data-go]").forEach(function(b){
-  b.addEventListener("click", function(){ var t=$(b.getAttribute("data-go")); if(t) t.click(); });
+  b.addEventListener("click", function(){
+    var t=$(b.getAttribute("data-go")); if(!t) return;
+    t.click();
+    /* بطاقة المبيعات وزرها: صفحة الإحصائيات. بطاقة الكاشير: صفحة البيع */
+    if(b.getAttribute("data-go")==="nS" && !b.getAttribute("data-inv")){
+      document.body.classList.add("day-stats");
+      $("nS").classList.remove("on");
+    }
+  });
 });
 
 $("iAdd").onclick=function(){

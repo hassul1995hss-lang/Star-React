@@ -1470,7 +1470,7 @@ body.in-settings-sub #bkMsg:empty{display:none!important}
 }
 :root[data-theme="dark"] .home-tile{border-color:var(--line);box-shadow:none}
 .home-tile:nth-child(2){animation-delay:.05s}.home-tile:nth-child(3){animation-delay:.09s}
-.home-tile:nth-child(4){animation-delay:.13s}.home-tile:nth-child(5){animation-delay:.17s}.home-tile:nth-child(6){animation-delay:.21s}
+.home-tile:nth-child(4){animation-delay:.13s}.home-tile:nth-child(5){animation-delay:.17s}.home-tile:nth-child(6){animation-delay:.21s}.home-tile:nth-child(7){animation-delay:.25s}
 @keyframes homeUp{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){ .home-tile{animation:none} }
 .home-tile:active{transform:scale(.98)}
@@ -1491,10 +1491,8 @@ body.in-settings-sub #bkMsg:empty{display:none!important}
 .hero-spark i:last-child{background:var(--accent)}
 .hero-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;align-self:stretch}
 .hero-new{flex:none;font-size:13px;font-weight:800;padding:9px 16px;border-radius:12px;background:var(--accent);color:var(--on-accent)}
-.home-tile.t-nB{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center}
-.home-tile.t-nB .home-ic{grid-row:1/span 2;margin:0}
 #bottomActionsBar #btnOpenCloseRegister{background:var(--accent)!important;color:var(--on-accent)!important;border:0!important;box-shadow:none!important}
-@media (min-width:768px){ .home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+@media (min-width:768px){ .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
 .wk .home-tile.t-nB,.wk:not(.wk-rep) .home-tile.t-nR{display:none}
 #appTitle{cursor:pointer}
 /* على الهاتف والتابلت: التنقل من الشاشة الرئيسية بدل شريط الأقسام */
@@ -1532,4 +1530,8 @@ body.in-settings-sub #bkMsg:empty{display:none!important}
 #licBar{display:none!important}
 /* أزرار الصندوق ووضع العامل: على الشاشة الرئيسية */
 @media (max-width:859px){ body.bar-hidden #bottomActionsBar{display:none!important} }
-.wk:not(.wk-rep) .home-tile.t-nI{grid-column:1/-1}
+.wk.wk-rep .home-tile.t-nR{grid-column:1/-1}
+/* قسمان منفصلان: الكاشير (الافتراضي) وإحصائيات اليوم */
+body:not(.day-stats) #dayCard,body:not(.day-stats) #salesStats,body:not(.day-stats) #opsCard,body:not(.day-stats) #histCard{display:none!important}
+.hero-new{order:-1}
+.day-stats #saleCard,.day-stats #cartCard{display:none!important}

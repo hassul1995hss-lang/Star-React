@@ -4842,7 +4842,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
 
 
   /* ===== إشعارات النظام: أندرويد (Capacitor LocalNotifications) / ويندوز والمتصفح (Notification) ===== */
-  var SYS_KEY="star_sys_notified_v1", SYS_CH="star_alerts", _sysInit=null, _sysSig="";
+  var SYS_KEY="star_sys_notified_v1", SYS_CH="star_alerts_v2", _sysInit=null, _sysSig="";
   function sysPlug(){ try{ var C=window.Capacitor; return (C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications)||null; }catch(e){ return null; } }
   function sysNid(k){ var h=7; for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))|0; return (Math.abs(h)%2000000000)+10; }
   function sysLoad(){ try{ var o=JSON.parse(localStorage.getItem(SYS_KEY)||"{}"); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
@@ -4864,6 +4864,8 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
           var pm=await P.checkPermissions();
           if(pm.display==="prompt"||pm.display==="prompt-with-rationale") pm=await P.requestPermissions();
           if(pm.display!=="granted"){ _sysInit=null; return false; }
+          /* القناة القديمة تحتفظ بإعداداتها من التطبيق السابق ولا يمكن تعديلها، لذلك تُحذف وتُنشأ قناة جديدة */
+          try{ await P.deleteChannel({id:"star_alerts"}); }catch(e){}
           try{ await P.createChannel({id:SYS_CH,name:isEn()?"Star POS alerts":"تنبيهات Star POS",description:isEn()?"Inventory, backup & month-end alerts":"تنبيهات المخزون والنسخ الاحتياطي ونهاية الشهر",importance:5,visibility:1,vibration:true}); }catch(e){}
           if(!window.__sysClickBound){ window.__sysClickBound=1; P.addListener("localNotificationActionPerformed",function(ev){ sysClick((ev&&ev.notification&&ev.notification.extra)||{}); }); }
           return true;

@@ -1,8 +1,6 @@
 /* eslint-disable */
 let __starInitialized = false;
 
-import { guessSub, subsFor, subLabel } from "./subcats.js";
-
 export function initStarPOS() {
   if (__starInitialized) return;
   __starInitialized = true;
@@ -864,185 +862,6 @@ function smartMatch(name,q){
     return words.some(function(x){ return x.indexOf(w)===0; });
   });
 }
-/* ===== التصنيفات داخل الفئة ===== */
-var saleSub="", invSub="", _subTouched=false;
-function subOptions(sel, cat, value){
-  if(!sel) return;
-  var en=isEn(), list=subsFor(cat, inv);
-  if(value && list.indexOf(value)<0) list.push(value);
-  sel.innerHTML='<option value="">'+(en?"No group":"بدون تصنيف")+'</option>'
-    +list.map(function(s){ return '<option value="'+esc(s)+'">'+esc(subLabel(s,en))+'</option>'; }).join("")
-    +'<option value="__new">'+(en?"+ New group…":"+ تصنيف جديد…")+'</option>';
-  sel.value=value||"";
-}
-function subValue(selId, newId){
-  var v=$(selId)?$(selId).value:"";
-  if(v==="__new") v=$(newId)?$(newId).value.replace(/\s+/g," ").trim():"";
-  return v==="__new"?"":v;
-}
-function addFormSubs(keep){
-  if(!$("isub")) return;
-  var cat=$("icat").value;
-  subOptions($("isub"), cat, keep?$("isub").value.replace("__new",""):guessSub($("iname").value, cat));
-  $("isubNew").style.display="none"; $("isubNew").value="";
-  if($("isubLbl")) $("isubLbl").textContent=isEn()?"Group":"التصنيف";
-}
-/* أزرار التصفية: rows أصناف الفئة، تُظهر فقط التصنيفات المستخدمة */
-function subChips(box, rows, current, pick){
-  if(!box) return current;
-  var en=isEn(), count={}, order=[], none=0;
-  rows.forEach(function(i){ if(i.sub){ if(!count[i.sub]){ count[i.sub]=0; order.push(i.sub); } count[i.sub]++; } else none++; });
-  if(current && current!=="__none" && !count[current]) current="";
-  if(current==="__none" && !none) current="";
-  if(!order.length){ box.innerHTML=""; box.style.display="none"; return ""; }
-  var chips=[["",en?"All":"الكل",rows.length]].concat(order.sort().map(function(s){ return [s,subLabel(s,en),count[s]]; }));
-  if(none) chips.push(["__none",en?"No group":"بدون تصنيف",none]);
-  box.style.display="";
-  box.innerHTML=chips.map(function(c){ return '<button type="button" data-sub="'+esc(c[0])+'" class="'+(c[0]===current?"on":"")+'">'+esc(c[1])+' <small>'+c[2]+'</small></button>'; }).join("");
-  box.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ pick(b.getAttribute("data-sub")); }; });
-  return current;
-}
-function subMatch(item, f){ return !f || f==="__all" || (f==="__none" ? !item.sub : item.sub===f); }
-
-/* تصنيف الأصناف غير المصنفة دفعة واحدة: يقترح من الاسم والمستخدم يراجع ثم يحفظ */
-function subReview(){
-  var en=isEn(), rows=inv.filter(function(i){ return !i.sub; });
-  rows.sort(function(a,b){ return (guessSub(b.name,b.cat)?1:0)-(guessSub(a.name,a.cat)?1:0); });
-  var d=$("subDlg");
-  if(!d){ d=document.createElement("div"); d.id="subDlg"; document.body.appendChild(d); }
-  d.innerHTML='<div class="card"><h2>'+(en?"Group your items":"تصنيف الأصناف")+'</h2>'
-    +'<p class="hint">'+(en?"Suggestions come from the item name. Review them, then save.":"الاقتراح من اسم الصنف. راجعه ثم احفظ.")+'</p>'
-    +'<div id="subRows"></div>'
-    +'<button class="add" id="subSave" type="button">'+(en?"Save groups":"حفظ التصنيفات")+'</button>'
-    +'<button class="add sec" id="subCancel" type="button">'+(en?"Cancel":"إلغاء")+'</button></div>';
-  var box=d.querySelector("#subRows");
-  rows.forEach(function(i){
-    var r=document.createElement("div"); r.className="sub-row";
-    r.innerHTML='<div><b>'+esc(i.name)+'</b><small>'+esc(catName(i.cat))+'</small></div><select></select>';
-    var sel=r.querySelector("select"); subOptions(sel, i.cat, guessSub(i.name,i.cat));
-    sel.remove(sel.options.length-1);
-    sel.setAttribute("data-id", i.id);
-    box.appendChild(r);
-  });
-  d.querySelector("#subCancel").onclick=function(){ d.style.display="none"; };
-  d.querySelector("#subSave").onclick=function(){
-    var by={}, n=0; inv.forEach(function(i){ by[i.id]=i; });
-    box.querySelectorAll("select").forEach(function(s){ var it=by[s.getAttribute("data-id")]; if(it && s.value){ it.sub=s.value; n++; } });
-    d.style.display="none";
-    if(n){ save(); renderAll(); updateItemsForSelectedCategory(); }
-    toast(en?(n+" items grouped"):("تم تصنيف "+n+" من الأصناف"));
-  };
-  d.style.display="flex";
-}
-
-/* ===== صور المنتجات وبطاقات الاختيار ===== */
-var PICK_LIMIT=60, _addImg="", _editImg="";
-function okImg(s){ return typeof s==="string" && s.indexOf("data:image/")===0 ? s : ""; }
-/* تصغير الصورة قبل الحفظ كي تبقى قاعدة البيانات خفيفة */
-function shrinkImage(file, done){
-  if(!file) return;
-  var url=URL.createObjectURL(file), im=new Image();
-  im.onload=function(){
-    var k=Math.min(1, 320/Math.max(im.width,im.height)), c=document.createElement("canvas");
-    c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
-    var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
-    URL.revokeObjectURL(url); done(c.toDataURL("image/jpeg",0.72));
-  };
-  im.onerror=function(){ URL.revokeObjectURL(url); toast(isEn()?"Could not read the image":"تعذّرت قراءة الصورة"); };
-  im.src=url;
-}
-/* حقل الصورة في نموذجي الإضافة والتعديل */
-function imgField(box, value, set){
-  if(!box) return;
-  var en=isEn();
-  box.innerHTML='<label class="img-pick">'+(value?'<img src="'+esc(value)+'" alt="">':'')
-    +'<span>'+(value?(en?"Change photo":"تغيير الصورة"):(en?"+ Product photo (optional)":"+ صورة المنتج (اختياري)"))+'</span>'
-    +'<input type="file" accept="image/*" hidden></label>'
-    +(value?'<button type="button" class="img-clear">'+(en?"Remove":"إزالة")+'</button>':'');
-  box.querySelector("input").onchange=function(){ shrinkImage(this.files[0], function(d){ set(d); imgField(box,d,set); }); };
-  var cl=box.querySelector(".img-clear");
-  if(cl) cl.onclick=function(){ set(""); imgField(box,"",set); };
-}
-function addImgField(){ imgField($("iImgBox"), _addImg, function(d){ _addImg=d; }); }
-function pickItem(it){
-  var s=$("stockSel");
-  if(!Array.prototype.some.call(s.options,function(o){ return o.value===String(it.id); })){
-    var o=document.createElement("option"); o.value=it.id; o.textContent=it.name; s.appendChild(o);
-  }
-  s.value=String(it.id); s.onchange();
-  var p=$("pickedBox"); if(p && p.scrollIntoView) p.scrollIntoView({block:"nearest",behavior:"smooth"});
-}
-/* بطاقات أصناف الفئة: تظهر بعد اختيار الفئة أو عند البحث، وتحل محل القائمة المنسدلة */
-/* الكمية المبيعة خلال 90 يوماً لترتيب البطاقات: الأكثر مبيعاً أولاً */
-function soldRank(){
-  var from=aiAddDays(today(),-89), byId={}, byName={};
-  data.forEach(function(e){
-    if(!e||e.type!=="sale"||e.adj||!e.date||e.date<from) return;
-    if(e.sid) byId[e.sid]=(byId[e.sid]||0)+(e.qty||0);
-    else byName[normAr(e.name)]=(byName[normAr(e.name)]||0)+(e.qty||0);
-  });
-  return function(i){ return (byId[i.id]||0)+(byName[normAr(i.name)]||0); };
-}
-function groupCard(label, count, img, key, cls){
-  var b=document.createElement("button"); b.type="button"; b.className="pick grp"+(cls?" "+cls:"");
-  b.innerHTML=(img?'<img src="'+esc(img)+'" alt="">':'<span class="pick-ph">'+ic(cls==="back"?"undo":"package")+'</span>')
-    +'<b>'+esc(label)+'</b>'+(count===null?'':'<small>'+count+(isEn()?" items":" صنف")+'</small>');
-  b.onclick=function(){ saleSub=key; PICK_LIMIT=60; $("stockSel").value=""; updateItemsForSelectedCategory(); };
-  return b;
-}
-function renderPick(){
-  var g=$("pickGrid"), sel=$("stockSel"); if(!g||!sel) return;
-  var cat=$("cat").value, q=$("itemFind")?$("itemFind").value.trim():"", on=!!(cat||q) && mode!=="exp";
-  var rows=on?inv.filter(function(i){
-    if(cat && i.cat!==cat) return false;
-    if(q){ if(!smartMatch(i.name,q) && !(i.barcode && normCode(i.barcode).indexOf(normCode(q))===0)) return false; }
-    return mode==="ret" || i.qty>0;
-  }):[];
-  var rank=soldRank(), en=isEn();
-  rows.sort(function(a,b){ return (rank(b)-rank(a)) || String(a.name).localeCompare(String(b.name),"ar"); });
-  /* بطاقات التصنيفات أولاً (عند اختيار فئة دون بحث) */
-  var groups={}, order=[], none=[];
-  if(cat && !q) rows.forEach(function(i){
-    if(!i.sub){ none.push(i); return; }
-    if(!groups[i.sub]){ groups[i.sub]=[]; order.push(i.sub); }
-    groups[i.sub].push(i);
-  });
-  if(saleSub && saleSub!=="__all" && !(saleSub==="__none"?none.length:groups[saleSub])) saleSub="";
-  var showGroups=!q && order.length>0 && !saleSub, all=rows;
-  if(!q && order.length && saleSub) rows=rows.filter(function(i){ return subMatch(i,saleSub); });
-  sel.style.display=rows.length?"none":"";
-  g.style.display=rows.length?"":"none";
-  g.innerHTML="";
-  if(showGroups){
-    var total=function(list){ return list.reduce(function(n,i){ return n+rank(i); },0); };
-    var firstImg=function(list){ var x=list.filter(function(i){ return okImg(i.img); })[0]; return x?x.img:""; };
-    order.sort(function(a,b){ return total(groups[b])-total(groups[a]); }).forEach(function(s){
-      g.appendChild(groupCard(subLabel(s,en), groups[s].length, firstImg(groups[s]), s));
-    });
-    if(none.length) g.appendChild(groupCard(en?"No group":"بدون تصنيف", none.length, firstImg(none), "__none"));
-    g.appendChild(groupCard(en?"All items":"كل الأصناف", all.length, "", "__all"));
-    rows=[];
-  } else if(!q && order.length){
-    g.appendChild(groupCard(en?"All groups":"رجوع للتصنيفات", null, "", "", "back"));
-  }
-  rows.slice(0,PICK_LIMIT).forEach(function(i){
-    var b=document.createElement("button"); b.type="button";
-    b.className="pick"+(String(i.id)===sel.value?" on":"");
-    b.innerHTML=(okImg(i.img)?'<img src="'+esc(i.img)+'" alt="" loading="lazy">':'<span class="pick-ph">'+ic("package")+'</span>')
-      +'<b>'+esc(i.name)+'</b><span class="pick-pr">'+fmt(i.retail)+'</span><small class="'+(i.qty<=invMin(i)?"bad":"")+'">'+t("txt_available")+' '+i.qty+'</small>';
-    b.onclick=function(){ pickItem(i); };
-    g.appendChild(b);
-  });
-  if(rows.length>PICK_LIMIT) g.appendChild(_moreBtn(rows.length-PICK_LIMIT,function(){ PICK_LIMIT+=60; renderPick(); }));
-  /* صورة الصنف المختار */
-  var p=$("pickedBox"), it=sel.value&&mode!=="exp"?inv.filter(function(i){ return String(i.id)===sel.value; })[0]:null;
-  if(p){
-    var src=it?okImg(it.img):"";
-    p.style.display=src?"":"none";
-    p.innerHTML=src?'<img src="'+esc(src)+'" alt=""><div><b>'+esc(it.name)+'</b><span>'+fmt(it.retail)+'</span></div>':"";
-  }
-}
-
 function updateItemsForSelectedCategory(){
   var selectedCat = $("cat") ? $("cat").value : "";
   var stockSel = $("stockSel");
@@ -1052,7 +871,6 @@ function updateItemsForSelectedCategory(){
   var findQ = $("itemFind") ? $("itemFind").value.trim() : "";
   var filteredItems = inv.filter(function(item){
     if(selectedCat && item.cat !== selectedCat) return false;
-    if(!findQ && !subMatch(item,saleSub)) return false;
     if(findQ && !smartMatch(item.name,findQ) && !(item.barcode && normCode(item.barcode).indexOf(normCode(findQ))===0)) return false;
     return mode === "ret" || item.qty > 0;
   });
@@ -1096,7 +914,6 @@ if($("itemFind")) $("itemFind").oninput = _deb(function(){
 },350);
 
 function updateStockDisplay(){
-  renderPick();
   var sid=$("stockSel").value;
   var box=$("stockInfoBox"), badge=$("stockBadge"), countTxt=$("stockCountTxt"), hint=$("qtyStockHint");
   if(!sid || mode==="exp"){
@@ -1148,8 +965,6 @@ $("tRet").onclick=function(){setMode("ret")};
 
 // عند تغيير الفئة نقوم بتصفية الأصناف فوراً
 $("cat").onchange = function(){
-  saleSub=""; PICK_LIMIT=60;
-  $("stockSel").value="";
   updateItemsForSelectedCategory();
 };
 
@@ -1989,14 +1804,6 @@ document.querySelectorAll("#vHome [data-go]").forEach(function(b){
   b.addEventListener("click", function(){ var t=$(b.getAttribute("data-go")); if(t) t.click(); });
 });
 
-if($("subAuto")) $("subAuto").onclick=subReview;
-addImgField();
-if($("isub")){
-  $("isub").onchange=function(){ _subTouched=true; $("isubNew").style.display=this.value==="__new"?"":"none"; if(this.value==="__new") $("isubNew").focus(); };
-  $("icat").addEventListener("change",function(){ _subTouched=false; addFormSubs(false); });
-  $("iname").addEventListener("input",function(){ if(!_subTouched) addFormSubs(false); });
-}
-
 $("iAdd").onclick=function(){
   var n=$("iname").value.trim(), q=parseInt($("iqty").value), w=parseFloat($("iwhole").value), r=parseFloat($("iretail").value);
   if(!n){ $("iname").focus(); return; }
@@ -2005,26 +1812,19 @@ $("iAdd").onclick=function(){
   if(isNaN(r)){ $("iretail").focus(); return; }
   var c=$("icat").value, bc=($("ibarcode")?$("ibarcode").value.trim():"");
   var mn=parseInt(($("imin")?$("imin").value:"")); if(isNaN(mn)||mn<0) mn=null;
-  var sb=subValue("isub","isubNew");
   var ex=inv.filter(function(i){return (bc&&i.barcode===bc)||(i.name===n&&i.cat===c)})[0];
   var edited=!!ex;
   if(ex){
     ex.qty+=q; ex.whole=w; ex.retail=r; if(bc) ex.barcode=bc;
     if(mn!==null) ex.min=mn;
-    if(sb && (_subTouched || !ex.sub)) ex.sub=sb;
-    if(_addImg) ex.img=_addImg;
   } else {
     var ni={id:Date.now(),name:n,cat:c,qty:q,whole:w,retail:r,barcode:bc};
     if(mn!==null) ni.min=mn;
-    if(sb) ni.sub=sb;
-    if(_addImg) ni.img=_addImg;
     inv.push(ni);
   }
   save();
   ["iname","iwhole","iretail","ibarcode","imin"].forEach(function(i){var el=$(i);if(el)el.value=""});
   $("iqty").value=1;
-  _subTouched=false; addFormSubs(false);
-  _addImg=""; addImgField();
   renderAll();
   updateItemsForSelectedCategory();
   toast(edited?(isEn()?"Item updated":"تم تعديل الصنف"):(isEn()?"Item saved":"تم حفظ الصنف"));
@@ -2044,11 +1844,9 @@ function invEditBuild(){
     +'<h2 id="ieT"></h2>'
     +'<label id="ieLn" style="margin-top:0"></label><input id="ieName" autocomplete="off">'
     +'<label id="ieLc"></label><select id="ieCat"></select>'
-    +'<label id="ieLs"></label><select id="ieSub"></select><input id="ieSubNew" autocomplete="off" style="display:none;margin-top:6px">'
     +'<div class="row"><div><label id="ieLq"></label><input id="ieQty" type="number" inputmode="numeric" min="0"></div>'
     +'<div id="ieWBox"><label id="ieLw"></label><input id="ieWhole" type="number" inputmode="decimal" min="0"></div>'
     +'<div><label id="ieLr"></label><input id="ieRetail" type="number" inputmode="decimal" min="0"></div></div>'
-    +'<div id="ieImgBox" class="img-field"></div>'
     +'<label id="ieLm"></label><input id="ieMin" type="number" inputmode="numeric" min="0" placeholder="2">'
     +'<label id="ieLb"></label><input id="ieBc" autocomplete="off">'
     +'<p class="hint" id="ieErr" style="color:var(--bad);display:none"></p>'
@@ -2078,12 +1876,6 @@ function invEdit(id){
     var o=document.createElement("option"); o.value=it.cat; o.textContent=catName(it.cat); cs.appendChild(o);
   }
   cs.value=it.cat;
-  _editImg=okImg(it.img); imgField($("ieImgBox"), _editImg, function(d){ _editImg=d; });
-  $("ieLs").textContent=en?"Group":"التصنيف";
-  subOptions($("ieSub"), it.cat, it.sub||"");
-  $("ieSubNew").value=""; $("ieSubNew").style.display="none"; $("ieSubNew").placeholder=en?"New group name":"اسم التصنيف الجديد";
-  cs.onchange=function(){ subOptions($("ieSub"), cs.value, guessSub($("ieName").value, cs.value)); $("ieSubNew").style.display="none"; };
-  $("ieSub").onchange=function(){ $("ieSubNew").style.display=this.value==="__new"?"":"none"; if(this.value==="__new") $("ieSubNew").focus(); };
   $("ieName").value=it.name||""; $("ieQty").value=it.qty; $("ieWhole").value=it.whole; $("ieRetail").value=it.retail; $("ieBc").value=it.barcode||""; $("ieMin").value=(it.min===undefined||it.min===null)?"":it.min;
   $("ieWBox").style.display=wkHidePrf()?"none":"";
   $("ieErr").style.display="none";
@@ -2104,8 +1896,6 @@ function invEditSave(){
   var dup=inv.filter(function(i){ return i.id!==it.id && ((bc&&i.barcode===bc)||(i.name===n&&i.cat===c)); })[0];
   if(dup) return bad(bc&&dup.barcode===bc?(en?"This barcode belongs to another item":"هذا الباركود مستخدم لصنف آخر"):(en?"Another item has the same name and category":"يوجد صنف آخر بنفس الاسم والفئة"),$("ieName"));
   it.name=n; it.cat=c; it.qty=q; it.whole=w; it.retail=r; it.barcode=bc;
-  var sb=subValue("ieSub","ieSubNew"); if(sb) it.sub=sb; else delete it.sub;
-  if(_editImg) it.img=_editImg; else delete it.img;
   var mn=parseInt($("ieMin").value); if(isNaN(mn)||mn<0) delete it.min; else it.min=mn;
   save();
   $("invEditDlg").style.display="none"; _invEditId=null;
@@ -2151,10 +1941,6 @@ function renderInv(){
   var L=$("iList");
   var q=(($("iSearch")||{}).value||"").trim().toLowerCase();
   var invRows=inv.slice().reverse();
-  invSub=subChips($("invSubs"), inv, invSub, function(v){ invSub=v; INV_LIMIT=PG.inv; renderInv(); });
-  if(invSub) invRows=invRows.filter(function(i){ return subMatch(i,invSub); });
-  var none=inv.filter(function(i){ return !i.sub; }).length, sa=$("subAuto");
-  if(sa){ sa.style.display=none?"":"none"; sa.textContent=(en?"Group unclassified items (":"صنّف الأصناف غير المصنفة (")+none+")"; }
   if(q) invRows=invRows.filter(function(i){ return String(i.name||"").toLowerCase().indexOf(q)>-1||(normCode(q)&&normCode(i.barcode).indexOf(normCode(q))>-1); });
   var invTotal=invRows.length; invRows=invRows.slice(0,INV_LIMIT);
   L.innerHTML=invTotal?"":'<div class="empty">'+t("empty_stock")+'</div>';
@@ -2165,7 +1951,7 @@ function renderInv(){
     var wholeTxt = (currentLang==="en") ? "Cost " : "جملة ";
     var retailTxt = (currentLang==="en") ? "Retail " : "مفرق ";
     var dmgTxt = (currentLang==="en") ? "Scrap " : "تالف ";
-    d.innerHTML=(okImg(i.img)?'<img class="inv-thumb" src="'+esc(i.img)+'" alt="">':'')+'<div style="flex:1;min-width:0"><b>'+esc(i.name)+bcTag+'</b><small>'+esc(catName(i.cat))+(i.sub?' · '+esc(subLabel(i.sub,currentLang==="en")):'')+(wkHidePrf()?'':' · '+wholeTxt+fmt(i.whole))+' · '+retailTxt+fmt(i.retail)+(i.dmg?' · '+dmgTxt+i.dmg:'')+'</small></div>'
+    d.innerHTML='<div><b>'+esc(i.name)+bcTag+'</b><small>'+esc(catName(i.cat))+(wkHidePrf()?'':' · '+wholeTxt+fmt(i.whole))+' · '+retailTxt+fmt(i.retail)+(i.dmg?' · '+dmgTxt+i.dmg:'')+'</small></div>'
       +'<div class="ctl ib-ctl"><span class="ib-qty'+(i.qty<=invMin(i)?" low":"")+'" title="'+(isEn()?"Quantity":"الكمية")+'">'+i.qty+'</span><button type="button" class="ib-edit" data-edit="1" aria-label="'+(isEn()?"Edit":"تعديل")+'">'+ic("edit")+'</button><button type="button" class="del ib-del" aria-label="Delete">'+ic("trash")+'</button></div>';
     d.querySelector("[data-edit]").onclick=function(){ invEdit(i.id); };
     d.querySelector(".del").onclick=function(){ delItem(i.id); };
@@ -3743,7 +3529,6 @@ function applyLang(lang){
   var catHtml = CATEGORIES_DATA.ar.slice(0,6).map(function(c,ix){ return '<option value="'+c+'">'+cats[ix]+'</option>'; }).join("");
   if($("cat")) $("cat").innerHTML = catHtml;
   if($("icat")) $("icat").innerHTML = catHtml;
-  addFormSubs(true);
   if(currentCatVal && $("cat")) $("cat").value = currentCatVal;
 
   if(mode === "ret") $("addBtn").textContent = t("btn_add_ret");

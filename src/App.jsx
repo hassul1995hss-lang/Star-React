@@ -247,6 +247,8 @@ export default function App() {
       <span id="stockBadge" style={{display: 'none'}} className="stock-badge"></span>
     </div>
     <input id="itemFind" data-i18n-ph="ph_item_find" placeholder="🔍 بحث سريع: اكتب أول حرف من اسم الصنف..." autoComplete="off" style={{marginTop: '3px', marginBottom: '6px'}} /><select id="stockSel" style={{marginTop: '3px'}}></select>
+    <div id="pickGrid" className="pick-grid" style={{display: 'none'}}></div>
+    <div id="pickedBox" className="picked" style={{display: 'none'}}></div>
     
     <div id="stockInfoBox" style={{display: 'none'}} className="stock-avail-box">
       <span data-i18n="lbl_stock_avail">الكمية المتوفرة بالمخزون:</span>
@@ -397,11 +399,14 @@ export default function App() {
   <label style={{marginTop: '0'}} data-i18n="lbl_item_name">اسم القطعة</label>
   <input id="iname" data-i18n-ph="ph_item_name" placeholder="مثال: شاحن أنكر" />
   <label data-i18n="lbl_cat">الفئة</label><select id="icat"></select>
+  <label id="isubLbl">التصنيف</label><select id="isub"></select>
+  <input id="isubNew" placeholder="اسم التصنيف الجديد" autoComplete="off" style={{display: 'none', marginTop: '6px'}} />
   <div className="row">
     <div><label data-i18n="lbl_qty">الكمية</label><input id="iqty" type="number" inputMode="numeric" min="0" value="1" /></div>
     <div><label data-i18n="lbl_whole">سعر الجملة</label><input id="iwhole" type="number" inputMode="decimal" min="0" /></div>
     <div><label data-i18n="lbl_retail">سعر المفرق</label><input id="iretail" type="number" inputMode="decimal" min="0" /></div>
   </div>
+  <div id="iImgBox" className="img-field"></div>
   <label data-i18n="lbl_min">الحد الأدنى للتنبيه (اختياري)</label>
   <input id="imin" type="number" inputMode="numeric" min="0" placeholder="2" />
   <div className="barcode-feat" style={{marginTop: '8px'}}>
@@ -411,7 +416,7 @@ export default function App() {
   <button className="add" id="iAdd" data-i18n="btn_add_stock">إضافة للمخزون</button>
   <p className="hint" data-i18n="hint_stock_add">إذا كانت القطعة موجودة بنفس الاسم والفئة، تُضاف الكمية وتتحدّث الأسعار.</p>
 </div>
-<div className="card"><h2 data-i18n="h2_curr_stock">المخزون الحالي</h2><input id="iSearch" type="search" placeholder="🔍 بحث بالاسم أو الباركود… / Search name or barcode" autoComplete="off" style={{marginBottom: '8px'}} /><div id="iList"></div></div>
+<div className="card"><h2 data-i18n="h2_curr_stock">المخزون الحالي</h2><input id="iSearch" type="search" placeholder="🔍 بحث بالاسم أو الباركود… / Search name or barcode" autoComplete="off" style={{marginBottom: '8px'}} /><div id="invSubs" className="sub-chips" style={{display: 'none'}}></div><button type="button" className="add sec" id="subAuto" style={{display: 'none'}}></button><div id="iList"></div></div>
 <div className="card prf"><h2><span><svg className="i"><use href="#i-trash"/></svg><span data-i18n="h2_dmg">التالف (خارج المخزون ورأس المال)</span></span> <span id="dTot" className="bad"></span></h2><div id="dList"></div></div>
 </div>
 

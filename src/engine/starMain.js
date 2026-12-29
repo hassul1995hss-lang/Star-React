@@ -1138,6 +1138,9 @@ function cartAdd(x){
 function renderCart(){
   var card=$("cartCard"); if(!card) return;
   card.style.display=(cart.length && mode==="sale")?"":"none";
+  /* الحاسوب: السلة ظاهرة دائماً بجانب الإدخال (التنسيق في app.css) */
+  card.classList.toggle("cart-empty", !cart.length);
+  card.classList.toggle("cart-off", mode!=="sale");
   var L=$("cartList"); L.innerHTML="";
   cart.forEach(function(l,ix){
     var d=document.createElement("div"); d.className="item"+(l===window._cartFlash?" flash":"");

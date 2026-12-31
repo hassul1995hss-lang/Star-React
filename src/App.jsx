@@ -548,11 +548,13 @@ export default function App() {
     <div><label style={{marginTop: '0'}} data-i18n="ai_period">فترة التحليل</label>
       <select id="aiPer"><option value="30">آخر 30 يوماً</option><option value="90" selected>آخر 90 يوماً</option><option value="180">آخر 180 يوماً</option><option value="365">آخر سنة</option><option value="0">كل الفترات</option></select></div>
     <div><label style={{marginTop: '0'}} data-i18n="ai_dead_th">اعتبر المادة راكدة بعد</label>
-      <select id="aiDead"><option value="60">60 يوماً</option><option value="90" selected>90 يوماً</option><option value="120">120 يوماً</option><option value="180">180 يوماً</option></select></div>
+      <select id="aiDead"><option value="0" selected data-i18n="ai_auto">تلقائي حسب الفئة</option><option value="60">60 يوماً</option><option value="90">90 يوماً</option><option value="120">120 يوماً</option><option value="180">180 يوماً</option></select></div>
   </div>
   <p className="hint" id="aiRange"></p>
 </div>
 <div className="card" id="aiVerdict"></div>
+<div className="card"><h2><svg className="i"><use href="#i-bolt"/></svg> <span data-i18n="ai_now">ماذا أفعل الآن</span></h2><div id="aiNow"></div></div>
+<div className="card"><h2><svg className="i"><use href="#i-package"/></svg> <span data-i18n="ai_types">حسب نوع المنتج (آخر 90 يوماً)</span></h2><div id="aiTypes"></div></div>
 <div className="grid" id="aiKpi" style={{marginBottom: '12px'}}></div>
 <div className="card"><h2><svg className="i"><use href="#i-bolt"/></svg> <span data-i18n="ai_tips">نصائح مبنية على أرقامك</span></h2><div id="aiTips"></div></div>
 <div className="card"><h2><svg className="i"><use href="#i-search"/></svg> <span data-i18n="ai_radar">رادار المواد الراكدة</span></h2>
@@ -566,6 +568,7 @@ export default function App() {
   <div id="aiRadarList"></div>
 </div>
 <div className="card"><h2><svg className="i"><use href="#i-package"/></svg> <span data-i18n="ai_top">الأكثر ربحاً في الفترة</span></h2><div id="aiTop"></div></div>
+<div className="card prf"><h2><svg className="i"><use href="#i-trend"/></svg> <span data-i18n="ai_ret">الأفضل لرأس مالك</span></h2><div id="aiRet"></div></div>
 <div className="card prf"><h2><svg className="i"><use href="#i-trend"/></svg> <span data-i18n="ai_mon">صافي الربح — آخر 12 شهراً</span></h2><div className="chart-wrap" id="aiMon"></div></div>
 <div className="card"><h2><svg className="i"><use href="#i-share"/></svg> <span data-i18n="ai_export">تصدير للتحليل بالذكاء الاصطناعي</span></h2>
   <p className="hint" data-i18n="ai_export_hint">يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.</p>

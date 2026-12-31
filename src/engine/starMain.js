@@ -1,6 +1,8 @@
 /* eslint-disable */
 let __starInitialized = false;
 
+import { typeOf, itemState, groupTypes } from "./smart.js";
+
 export function initStarPOS() {
   if (__starInitialized) return;
   __starInitialized = true;
@@ -23,7 +25,7 @@ var I18N = {
     tab_mnt: "الصيانة",
     tab_rep: "التقارير", sub_rep: "التقارير", sub_stat: "الإحصائيات", sub_ai: "التحليل", lbl_audit_sec: "نوع الجرد", lbl_audit_per: "الفترة",
     tab_notif: "الإشعارات", h2_notifs: "الإشعارات والتنبيهات", hint_notifs: "اضغط على أي إشعار لإخفائه وتأكيد قراءته.", btn_clear_notifs: "مسح الكل", empty_notifs: "لا توجد إشعارات جديدة حالياً",
-    tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر ربحاً في الفترة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
+    tab_stat: "الإحصائيات", tab_ai: "التحليل الذكي", ai_period: "فترة التحليل", ai_dead_th: "اعتبر المادة راكدة بعد", ai_tips: "نصائح مبنية على أرقامك", ai_radar: "رادار المواد الراكدة", ai_f_all: "الكل", ai_f_dead: "راكد", ai_f_slow: "بطيء", ai_f_low: "قارب النفاد", ai_top: "الأكثر جلباً للمال في الفترة", ai_now: "ماذا أفعل الآن", ai_types: "حسب نوع المنتج (آخر 90 يوماً)", ai_ret: "الأفضل لرأس مالك", ai_auto: "تلقائي حسب الفئة", ai_mon: "صافي الربح — آخر 12 شهراً", ai_export: "تصدير للتحليل بالذكاء الاصطناعي", ai_export_hint: "يُنشأ ملف نصي يحتوي التعليمات والبيانات جاهزاً للذكاء الاصطناعي (ChatGPT أو Claude أو Gemini): أرفقه في المحادثة بدل نسخ البيانات ولصقها. لا يتضمن أسماء الزبائن ولا أرقام هواتفهم.",
     ai_share: "مشاركة للذكاء الاصطناعي (ملف نصي)", ai_copy: "نسخ للذكاء الاصطناعي (تعليمات + بيانات)", ai_json: "تحميل ملف JSON", ai_csv_inv: "تحميل CSV: المخزون والراكد", ai_csv_s: "تحميل CSV: كل الحركات", h2_inv_arch: "أرشيف الفواتير", h2_stat_mon: "الأرباح الشهرية", h2_stat_yr: "الأرباح السنوية", h2_stat_top: "أكثر القطع مبيعاً", lbl_stat_year: "السنة", st_top_m: "هذا الشهر", st_top_y: "السنة المختارة", st_top_a: "كل الفترات",
     tab_set: "الإعدادات", sg_g_general: "عام", sg_g_data: "البيانات", sg_g_info: "حول", h_today: "مبيعات اليوم:", h_new: "إحصائيات اليوم", tab_cash: "الكاشير", h2_day_stats: "إحصائيات اليوم", tile_new_s: "بيع · مرتجع · مصروف", tab_home: "الرئيسية", home_s: "بيع ومصاريف ومرتجعات", home_m: "استلام ومتابعة الأجهزة", home_d: "الزبائن والدفعات", home_i: "الأصناف والكميات", home_r: "الأرباح والإحصائيات", home_b: "المحل والنسخ الاحتياطي",
     sg_adv: "ميزات متقدمة", sg_adv_d: "العملة الثانوية وتفعيل الباركود", lbl_barcode_toggle: "تفعيل الباركود", lbl_barcode_toggle_d: "إظهار أو إخفاء ميزة مسح الباركود في المبيعات والمخزون",
@@ -297,7 +299,7 @@ var I18N = {
     tab_mnt: "Repairs",
     tab_rep: "Reports", sub_rep: "Reports", sub_stat: "Stats", sub_ai: "Analysis", lbl_audit_sec: "Audit Type", lbl_audit_per: "Period",
     tab_notif: "Alerts", h2_notifs: "Notifications & Alerts", hint_notifs: "Tap any notification to dismiss it.", btn_clear_notifs: "Clear All", empty_notifs: "No new notifications right now",
-    tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Most profitable in period", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
+    tab_stat: "Stats", tab_ai: "Smart Analysis", ai_period: "Analysis period", ai_dead_th: "Mark dead after", ai_tips: "Tips from your numbers", ai_radar: "Dead-Stock Radar", ai_f_all: "All", ai_f_dead: "Dead", ai_f_slow: "Slow", ai_f_low: "Running low", ai_top: "Biggest money makers", ai_now: "What to do now", ai_types: "By product type (last 90 days)", ai_ret: "Best for your capital", ai_auto: "Automatic by category", ai_mon: "Net profit — last 12 months", ai_export: "Export for AI analysis", ai_export_hint: "Creates a text file with a ready prompt and your data for AI (ChatGPT, Claude or Gemini): attach it to the chat instead of copy-pasting. No customer names or phone numbers are included.",
     ai_share: "Share for AI (text file)", ai_copy: "Copy for AI (prompt + data)", ai_json: "Download JSON file", ai_csv_inv: "Download CSV: stock & dead items", ai_csv_s: "Download CSV: all transactions", h2_inv_arch: "Invoice Archive", h2_stat_mon: "Monthly Profit", h2_stat_yr: "Yearly Profit", h2_stat_top: "Top Selling Items", lbl_stat_year: "Year", st_top_m: "This month", st_top_y: "Selected year", st_top_a: "All time",
     tab_set: "Settings", sg_g_general: "General", sg_g_data: "Data", sg_g_info: "About", h_today: "Today:", h_new: "Today's stats", tab_cash: "Cashier", h2_day_stats: "Daily stats", tile_new_s: "Sale · Return · Expense", tab_home: "Home", home_s: "Sales, expenses, returns", home_m: "Repair jobs", home_d: "Customers & payments", home_i: "Items & stock", home_r: "Profits & statistics", home_b: "Shop & backups",
     sg_adv: "Advanced Features", sg_adv_d: "Secondary currency & barcode scanner", lbl_barcode_toggle: "Enable Barcode", lbl_barcode_toggle_d: "Show or hide barcode scanning in Sales and Inventory",
@@ -5034,7 +5036,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
    - يعمل دون إنترنت؛ التصدير يُنشئ ملفاً/نصاً تلصقه في أي مساعد ذكاء اصطناعي.
    - لا يُصدَّر أي اسم زبون أو رقم هاتف.
    ===================================================================== */
-var aiDays=90, aiDead=90, aiRadarF="all", AI_LIMIT=12;
+var AI_TLIMIT=8, aiDays=90, aiDead=0, aiRadarF="all", AI_LIMIT=12;
 function aiL(a,e){ return isEn()?e:a; }
 function aiDn(s){ return Math.floor(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5); }
 function aiAddDays(s,n){ var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))+n*864e5); return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()); }
@@ -5104,23 +5106,37 @@ function aiCompute(){
   }
   data.forEach(function(e){ if(e&&e.date&&e.type==="sale"&&!e.adj) mark(e.sid,e.name,e.date,e.qty||0); });
   rep.forEach(function(r0){ (r0.parts||[]).forEach(function(pp){ if(r0.date) mark(pp.sid,pp.name,r0.date,pp.qty||0); }); });
-  var radar=[], capAll=0, capDead=0, capSlow=0;
+  /* عمر البيانات: لا نحكم على صنف أو نوع قبل توفر مدة كافية */
+  var first=data.reduce(function(m,e){ return (e&&e.date&&e.date<m)?e.date:m; },td), history=tdn-aiDn(first)+1;
+  var radar=[], all_=[], capAll=0, capDead=0, capSlow=0;
   inv.forEach(function(it){
-    var q=it.qty||0, w=it.whole||0, cap=q*w; capAll+=cap;
-    if(q<=0) return;
+    var q=it.qty||0, w=it.whole||0, cap=q*w; capAll+=Math.max(0,cap);
     var k1=aiItemKey(it.id), k2=aiItemKey(0,it.name);
     var ls=last[k1]||last[k2]||"", s90=sold90[k1]||sold90[k2]||0;
     var added=(it.id>1e12&&it.id<4e12)?ymd(new Date(it.id)):"";
     var ref=ls||added, idle=ref?(tdn-aiDn(ref)):null;
-    var rate=s90/90, cover=rate>0?q/rate:Infinity, st="ok";
-    if(!ls && idle!==null && idle<30) st="new";
-    else if(idle===null? true : idle>=aiDead) st="dead";
-    else if(idle>=Math.round(aiDead/2) || cover>240) st="slow";
-    if(st==="ok" && s90>=3 && cover<14) st="low";
-    if(st==="dead") capDead+=cap; else if(st==="slow") capSlow+=cap;
-    var profitUnit=(it.retail||0)-w;
-    radar.push({id:it.id,name:it.name,cat:it.cat,qty:q,cost:w,retail:it.retail||0,cap:cap,last:ls,idle:idle,sold90:s90,cover:cover,st:st,unitProfit:profitUnit});
+    var rate=s90/90, cover=rate>0?q/rate:Infinity;
+    var row={id:it.id,name:it.name,cat:it.cat,qty:q,cost:w,retail:it.retail||0,cap:cap,last:ls,idle:idle,sold90:s90,cover:cover,unitProfit:(it.retail||0)-w};
+    row.st=q>0?itemState(row,aiDead,history):"out";
+    all_.push(row);
+    if(q<=0) return;
+    if(row.st==="dead") capDead+=cap; else if(row.st==="slow") capSlow+=cap;
+    radar.push(row);
   });
+  /* مبيعات 90 يوماً حسب النوع (المرتجع يُطرح) */
+  var byId={}, byName={}; inv.forEach(function(it){ byId[it.id]=it; byName[normAr(it.name)]=it; });
+  var lines=[];
+  function line(sid,name,cat,qty,profit){
+    var it=(sid&&byId[sid])||byName[normAr(name)];
+    lines.push({name:it?it.name:(name||"—"),cat:it?it.cat:(cat||"—"),qty:qty,profit:profit});
+  }
+  data.forEach(function(e){
+    if(!e||!e.date||e.date<cut90||e.adj||(e.type!=="sale"&&e.type!=="ret")) return;
+    var sg=e.type==="ret"?-1:1;
+    line(e.sid,e.name,e.cat,sg*(e.qty||0),sg*((e.price||0)-(e.cost||0))*(e.qty||0));
+  });
+  rep.forEach(function(r0){ if(r0.date&&r0.date>=cut90) (r0.parts||[]).forEach(function(pp){ line(pp.sid,pp.name,PARTS,pp.qty||0,0); }); });
+  K.history=history; K.all=all_; K.types=groupTypes(all_,lines,history);
   radar.sort(function(a,b){ var o={dead:0,slow:1,low:2,"new":3,ok:4}; return (o[a.st]-o[b.st])||(b.cap-a.cap); });
   K.radar=radar; K.capAll=capAll; K.capDead=capDead; K.capSlow=capSlow;
   K.deadShare=capAll>0?capDead/capAll:0;
@@ -5158,7 +5174,7 @@ function aiTips(K){
   if(K.gm<0.15) pr(0,"هامش الربح الإجمالي "+aiPct(K.gm)+" فقط. راجع أسعار البيع أو اشترِ بسعر جملة أفضل؛ الهدف الصحي في محلات الموبايل غالباً 20% فأكثر.","Gross margin is only "+aiPct(K.gm)+". Raise prices or negotiate better wholesale cost; 20%+ is a common healthy target.","h");
   if(K.er>0.5) pr(0,"المصاريف تأكل "+aiPct(K.er)+" من الربح الإجمالي. قلّل أو أعد التفاوض على أكبر البنود.","Expenses consume "+aiPct(K.er)+" of gross profit. Trim or renegotiate the largest items.","h");
   else if(K.exps.length && K.exp>0 && K.exps[0].amt/K.exp>0.5) pr(0,"بند «"+K.exps[0].name+"» وحده "+aiPct(K.exps[0].amt/K.exp)+" من المصاريف؛ راقبه.","The “"+K.exps[0].name+"” line alone is "+aiPct(K.exps[0].amt/K.exp)+" of expenses; watch it.","m");
-  if(K.capAll>0 && K.deadShare>0.2) pr(0,"رأس مال راكد "+fmt(K.capDead)+" ("+aiPct(K.deadShare)+" من المخزون). اعمل عروضاً/حزماً على الراكد أو أرجعه للمورد، وأوقف شراء أصناف مشابهة.","Dead stock ties up "+fmt(K.capDead)+" ("+aiPct(K.deadShare)+" of stock). Bundle/discount it or return it to suppliers, and stop re-buying similar items.","h");
+  if(K.capAll>0 && K.deadShare>0.2) pr(0,"رأس مال راكد "+fmt(K.capDead)+" ("+aiPct(K.deadShare)+" من المخزون). اعمل عروضاً/حزماً على الراكد أو أرجعه للمورد، وأوقف إعادة شراء هذه الأصناف تحديداً.","Dead stock ties up "+fmt(K.capDead)+" ("+aiPct(K.deadShare)+" of stock). Bundle/discount it or return it to suppliers, and stop re-buying these specific items.","h");
   else if(K.nSlow>0) pr(0,K.nSlow+" صنف بطيء الحركة ("+fmt(K.capSlow)+")؛ لا تعد شراءه قبل أن يُباع.","Slow-moving items: "+K.nSlow+" ("+fmt(K.capSlow)+"); do not restock before they sell.","m");
   if(K.nLow>0) pr(0,K.nLow+" صنف مطلوب وقارب على النفاد؛ أعد طلبه لتجنّب خسارة مبيعات.","Fast sellers running low: "+K.nLow+"; reorder to avoid lost sales.","m");
   if(K.revGrowth!==null && K.revGrowth<-0.15) pr(0,"الإيرادات انخفضت "+aiPct(-K.revGrowth)+" عن الفترة السابقة. ابحث عن السبب: منافس، نقص بضاعة، أو موسم.","Revenue fell "+aiPct(-K.revGrowth)+" vs the previous period. Check competition, stock-outs, or seasonality.","h");
@@ -5184,6 +5200,47 @@ function aiRadarRow(x){
     '<span style="color:'+col+';font-weight:700;font-size:12px;white-space:nowrap">'+lab+'</span></div>'+
     '<small>'+idle+' · '+aiL("الكمية","Qty")+' '+x.qty+' · '+aiL("مبيع 90 يوم","sold 90d")+' '+x.sold90+
     '<span class="prf"> · '+aiL("رأس المال","Capital")+' '+fmt(x.cap)+'</span></small></div>';
+}
+function aiName(g){ return isEn()?g.en:g.ar; }
+function aiLine(color,title,text){
+  return '<div class="item" style="display:block;padding:9px 0;border-inline-start:4px solid '+color+';padding-inline-start:10px;margin-bottom:6px"><b>'+title+'</b><small style="display:block;line-height:1.7">'+text+'</small></div>';
+}
+/* ماذا أفعل الآن: اطلب / لا تعد الشراء / مال مجمّد */
+function aiActions(K){
+  var box=$("aiNow"); if(!box) return;
+  var h="", types={}; K.types.forEach(function(g){ types[g.key]=g; });
+  K.all.filter(function(x){ return x.st==="low"||(x.qty<=0&&x.sold90>=3); })
+    .sort(function(a,b){ return b.sold90-a.sold90; }).slice(0,4).forEach(function(x){
+      var d=Math.max(1,Math.round(x.cover));
+      h+=aiLine("var(--ok)",aiL("اطلب: ","Reorder: ")+esc(x.name),(x.qty<=0?aiL("نفدت الكمية","Out of stock"):aiL("تكفي نحو "+d+" يوماً","About "+d+" days left"))+aiL(" · بيع منها "+x.sold90+" خلال 90 يوماً"," · sold "+x.sold90+" in 90d"));
+    });
+  K.radar.filter(function(x){ return x.st==="dead"; }).slice(0,3).forEach(function(x){
+    var g=types[typeOf(x.name,x.cat).key], others=g&&g.sold>0;
+    h+=aiLine("var(--bad)",aiL("لا تعد شراءه: ","Don't restock: ")+esc(x.name),
+      (x.idle===null?aiL("لم يُبع قط","Never sold"):aiL("لم يُبع منذ "+x.idle+" يوماً","Not sold for "+x.idle+" days"))
+      +(others?aiL(" · مع أن «"+esc(g.ar)+"» تبيع، فالمشكلة في هذا الصنف"," · other “"+esc(g.en)+"” sell, so it is this model"):""));
+  });
+  var stuck=K.capDead+K.capSlow, n=K.nDead+K.nSlow;
+  if(n) h+='<div class="prf">'+aiLine("var(--warn)",aiL("مال مجمّد: ","Stuck money: ")+fmt(stuck),aiL("في "+n+" من الأصناف البطيئة والراكدة. جرّب عليها عرضاً.","In "+n+" slow or dead items. Try a discount."))+'</div>';
+  if(K.history<30) h='<p class="hint">'+aiL("البيانات أقل من 30 يوماً، فالأحكام أولية.","Less than 30 days of data, so this is preliminary.")+'</p>'+h;
+  box.innerHTML=h||'<div class="empty">'+aiL("لا شيء عاجل الآن","Nothing urgent now")+'</div>';
+}
+function aiTypes(K){
+  var box=$("aiTypes"); if(!box) return;
+  var V={reorder:["var(--ok)",aiL("أعد الطلب","Reorder")],ok:["var(--ok)",aiL("طبيعي","Normal")],models:["var(--warn)",aiL("موديلات واقفة","Stalled models")],
+    still:["var(--bad)",aiL("لا يتحرك","Not moving")],na:["var(--mut)",aiL("بيانات قليلة","Little data")]};
+  var num=function(n){ return String(Math.round(n*10)/10); };
+  box.innerHTML=K.types.slice(0,AI_TLIMIT).map(function(g){
+    return '<div class="item" style="display:block;padding:9px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(aiName(g))+' <small style="display:inline">· '+esc(catName(g.cat))+'</small></b>'+
+      '<span style="color:'+V[g.verdict][0]+';font-weight:700;font-size:12px;white-space:nowrap">'+V[g.verdict][1]+'</span></div>'+
+      '<small>'+aiL("موديلات ","Models ")+g.models+aiL(" · يباع "," · sells ")+num(g.perMonth)+aiL(" بالشهر"," / month")+(g.stalled?aiL(" · واقف "," · stalled ")+g.stalled:"")+
+      '<span class="prf"><br>'+aiL("ربح الشهر ","Profit / month ")+fmt(Math.round(g.profitMonth))+aiL(" · رأس المال "," · capital ")+fmt(Math.round(g.capital))+'</span></small></div>';
+  }).join("")||'<div class="empty">'+aiL("لا توجد بيانات","No data")+'</div>';
+  if(K.types.length>AI_TLIMIT) box.appendChild(_moreBtn(K.types.length-AI_TLIMIT,function(){ AI_TLIMIT+=12; renderAI(); }));
+  var best=K.history<30?[]:K.types.filter(function(g){ return g.ret!==null&&g.ret>0; }).sort(function(a,b){ return b.ret-a.ret; }).slice(0,5);
+  $("aiRet").innerHTML=best.map(function(g){
+    return '<div class="item" style="padding:7px 0"><div><b>'+esc(aiName(g))+'</b><small>'+aiL("يربح "+fmt(Math.round(g.profitMonth))+" بالشهر من رأس مال "+fmt(Math.round(g.capital)),"Earns "+fmt(Math.round(g.profitMonth))+" a month on "+fmt(Math.round(g.capital)))+'</small></div><b class="ok">'+Math.round(g.ret*100)+'%</b></div>';
+  }).join("")||'<div class="empty">'+aiL("تحتاج إلى بيانات 30 يوماً ومبيعات مربحة","Needs 30 days of data and profitable sales")+'</div>';
 }
 function renderAI(){
   var vw=$("vAI"); if(!vw||vw.style.display==="none") return;
@@ -5216,6 +5273,7 @@ function renderAI(){
   else { box.innerHTML=list.slice(0,AI_LIMIT).map(aiRadarRow).join("");
     if(list.length>AI_LIMIT) box.appendChild(_moreBtn(list.length-AI_LIMIT,function(){ AI_LIMIT+=PG.inv; renderAI(); })); }
   document.querySelectorAll("#aiRadarTabs button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-r")===aiRadarF); });
+  aiActions(K); aiTypes(K);
   /* نصائح */
   var ic2={h:"alert",m:"info",i:"info",g:"bolt"}, cc={h:"var(--bad)",m:"var(--warn)",i:"var(--pri)",g:"var(--ok)"};
   $("aiTips").innerHTML=K.tips.map(function(t){ return '<div class="item" style="display:flex;gap:8px;align-items:flex-start;padding:8px 0"><span style="color:'+cc[t.l]+';flex:none;margin-top:2px">'+ic(ic2[t.l])+'</span><span style="line-height:1.6">'+esc(t.t)+'</span></div>'; }).join("");
@@ -5237,7 +5295,8 @@ function aiBuildExport(){
       returnsValue:aiR2(K.ret),damagedCost:aiR2(K.dmg),discounts:aiR2(K.disc),customerDebtsOutstanding:aiR2(K.recv),
       prevPeriodRevenue:aiR2(K.prevRev),prevPeriodNet:aiR2(K.prevNet),transactions:K.tx,
       appScore:K.score,appVerdict:K.verdict.t},
-    stock:{totalCapitalAtCost:aiR2(K.capAll),deadCapital:aiR2(K.capDead),slowCapital:aiR2(K.capSlow),deadThresholdDays:aiDead},
+    stock:{totalCapitalAtCost:aiR2(K.capAll),deadCapital:aiR2(K.capDead),slowCapital:aiR2(K.capSlow),deadThresholdDays:aiDead||"auto per category: slow after 45 (accessory) / 90 (device) / 120 (parts) / 60 (other), dead after double"},
+    productTypes90d:K.types.map(function(g){return {type:g.ar,category:catName(g.cat),models:g.models,soldQty:g.sold,profit:aiR2(g.profit),capital:aiR2(g.capital),stalledModels:g.stalled};}),
     monthly12:K.months,
     categories:K.cats.map(function(c){return {category:catName(c.cat),revenue:aiR2(c.rev),profit:aiR2(c.profit),qty:c.qty};}),
     topItemsByProfit:K.items.slice(0,25).map(function(x){return {item:x.name,category:catName(x.cat),qty:x.qty,revenue:aiR2(x.rev),profit:aiR2(x.profit)};}),
@@ -5331,7 +5390,7 @@ function aiShareTxt(){
   w("nA",function(){ setView("a"); });
   w("aiShareBtn",function(){ aiShareTxt(); });
   var per=$("aiPer"); if(per) per.onchange=function(){ aiDays=parseInt(per.value,10)||0; AI_LIMIT=12; renderAI(); };
-  var dd=$("aiDead"); if(dd) dd.onchange=function(){ aiDead=parseInt(dd.value,10)||90; AI_LIMIT=12; renderAI(); };
+  var dd=$("aiDead"); if(dd) dd.onchange=function(){ aiDead=parseInt(dd.value,10)||0; AI_LIMIT=12; renderAI(); };
   document.querySelectorAll("#aiRadarTabs button").forEach(function(b){ b.onclick=function(){ aiRadarF=b.getAttribute("data-r"); AI_LIMIT=12; renderAI(); }; });
 })();
 

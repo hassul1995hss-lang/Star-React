@@ -47,8 +47,8 @@ var I18N = {
     btn_ret_tab: "مرتجع",
     lbl_scan_barcode: "مسح باركود المنتج (Barcode Scanner)",
     ph_scan_barcode: "اضغط هنا أو مرر الماسح الضوئي (قارئ الباركود)...",
-    lbl_step1_cat: "1. اختر الفئة أولاً (لتصفية الأصناف):",
-    lbl_step2_item: "2. اختر الصنف التابع للفئة:",
+    lbl_step1_cat: "الفئة",
+    lbl_step2_item: "الصنف",
     lbl_name_desc: "اسم / تفصيل البيع:",
     ph_name_desc: "اسم الصنف أو وصف الخدمة",
     lbl_stock_avail: "الكمية المتوفرة بالمخزون:",
@@ -275,7 +275,7 @@ var I18N = {
     btn_inv_pdf: "تصدير فاتورة",
     btn_inv_print: "طباعة",
     ph_part_find: "ابحث عن قطعة غيار...",
-    ph_item_find: "🔍 بحث سريع: اكتب أول حرف من اسم الصنف...",
+    ph_item_find: "بحث سريع: اكتب أول حرف من اسم الصنف...",
     hint_parts_only: "تظهر هنا قطع الغيار فقط (فئة «قطع غيار» في المخزون).",
     sg_shop: "المحل والفاتورة", sg_shop_d: "الاسم واللوغو وبيانات الفاتورة",
     sg_pref: "التفضيلات", sg_pref_d: "اللغة والعملة والمظهر",
@@ -321,8 +321,8 @@ var I18N = {
     btn_ret_tab: "Return",
     lbl_scan_barcode: "Barcode Scanner",
     ph_scan_barcode: "Scan barcode here or press Enter...",
-    lbl_step1_cat: "1. Select Category First (to filter items):",
-    lbl_step2_item: "2. Select Item from Category:",
+    lbl_step1_cat: "Category",
+    lbl_step2_item: "Item",
     lbl_name_desc: "Item Name / Description:",
     ph_name_desc: "Item name or service description",
     lbl_stock_avail: "Available Stock:",
@@ -549,7 +549,7 @@ var I18N = {
     btn_inv_pdf: "Export Invoice",
     btn_inv_print: "Print",
     ph_part_find: "Search spare parts...",
-    ph_item_find: "🔍 Quick search: type the first letters of the item...",
+    ph_item_find: "Quick search: type the first letters of the item...",
     hint_parts_only: "Only spare parts are listed here (inventory category “Spare Parts”).",
     sg_shop: "Shop & Invoice", sg_shop_d: "Name, logo and invoice details",
     sg_pref: "Preferences", sg_pref_d: "Language, currency & theme",
@@ -3346,18 +3346,33 @@ function renderMnt(){
     var accTxt = (currentLang==="en") ? "Accessories: " : "ملحقات: ";
     var recTxt = (currentLang==="en") ? "Received: " : "استلام: ";
     var delivTxt = (currentLang==="en") ? " · Delivered: " : " · تسليم: ";
-    var priceDetails = fin
-      ? ((currentLang==="en"?"Final Price ":"السعر النهائي ")+fmt(tItem.fprice)+' · '+(currentLang==="en"?"Parts Cost ":"تكلفة القطع ")+fmt(tItem.pcost)+(wkHidePrf()?'':' · '+(currentLang==="en"?"Profit ":"ربح ")+fmt(profitNow("r"+tItem.id,tItem.fprice-tItem.pcost))))
-      : ((currentLang==="en"?"Price ":"السعر ")+fmt(tItem.price)+' · '+(currentLang==="en"?"Deposit ":"عربون ")+fmt(tItem.dep)+' · '+(currentLang==="en"?"Remaining ":"المتبقي ")+fmt(tItem.price-tItem.dep));
+    var en=currentLang==="en";
+    function kv(l,v){ return '<div class="rc-kv"><span>'+l+'</span><b>'+v+'</b></div>'; }
+    function money(l,v,cls){ return '<div><span>'+l+'</span><b class="mv '+(cls||"")+'">'+v+'</b></div>'; }
+    var nums;
+    if(fin){
+      var pr=profitNow("r"+tItem.id,tItem.fprice-tItem.pcost);
+      nums=money(en?"Final price":"السعر النهائي",fmt(tItem.fprice))+money(en?"Parts cost":"تكلفة القطع",fmt(tItem.pcost))+(wkHidePrf()?'':money(en?"Profit":"الربح",fmt(pr),pr<0?"bad":"ok"));
+    } else {
+      nums=money(en?"Price":"السعر",fmt(tItem.price))+money(en?"Deposit":"العربون",fmt(tItem.dep))+money(en?"Remaining":"المتبقي",fmt(tItem.price-tItem.dep));
+    }
+    var badge={received:"",working:"warn",ready:"ok",delivered:"done",unrep:"bad"}[tItem.status]||"";
 
-    d.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px"><b>#'+tItem.no+' · '+esc(tItem.dev)+'</b><span class="'+(tItem.status==="ready"?"ok":(tItem.status==="unrep"?"bad":""))+'">'+MS[tItem.status]+'</span></div>'
-      +'<small>'+esc(tItem.name)+phoneHtml+'</small>'
-      +(tItem.issue?'<small>'+issueTxt+esc(tItem.issue)+'</small>':'')+(tItem.acc?'<small>'+accTxt+esc(tItem.acc)+'</small>':'')
-      +'<small>'+recTxt+tItem.date+(tItem.delivered?delivTxt+tItem.delivered:'')+'</small>'
-      +'<small>'+priceDetails+'</small>'+(tItem.wfromNo?'<small>'+(currentLang==="en"?"Warranty return of #":"عودة ضمن كفالة #")+tItem.wfromNo+'</small>':'')
-      +(hasWarranty(tItem)?'<small class="'+(wStatus(tItem).on?"ok":"bad")+'">'+(currentLang==="en"?"Warranty: ":"الكفالة: ")+wStatus(tItem).text+'</small>':'')
-      +(fin?'<button type="button" class="qb" data-a="w" style="width:auto;padding:0 10px;font-size:13px">'+(currentLang==="en"?"Warranty":"الكفالة")+'</button>':'')+dTag("r"+tItem.id)+((tItem.parts&&tItem.parts.length)?'<small>'+ic("chip")+' '+tItem.parts.map(function(p){ return esc(p.name)+'×'+p.qty; }).join('، ')+'</small>':'')
-      +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center"><select class="ms" style="flex:1;min-width:130px">'+opts+'</select><button class="qb" data-a="e" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_edit")+'</button><button class="qb" data-a="r" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_receipt")+'</button>'+(fin?'':'<button class="qb" data-a="p" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_parts")+'</button>')+'<button class="del" data-a="d" aria-label="Delete">'+ic("x")+'</button></div>';
+    d.className="item rcard";
+    d.innerHTML='<div class="rc-head"><b>'+esc(tItem.dev)+' <i>#'+tItem.no+'</i></b><span class="badge '+badge+'">'+MS[tItem.status]+'</span></div>'
+      +'<div class="rc-cust"><b>'+esc(tItem.name)+'</b>'+phoneHtml.replace(" · ","")+'</div>'
+      +'<div class="rc-info">'
+      +(tItem.issue?kv(en?"Issue":"العطل",esc(tItem.issue)):'')+(tItem.acc?kv(en?"Accessories":"الملحقات",esc(tItem.acc)):'')
+      +kv(en?"Received":"الاستلام",tItem.date)+(tItem.delivered?kv(en?"Delivered":"التسليم",tItem.delivered):'')
+      +(tItem.wfromNo?kv(en?"Warranty return":"عودة ضمن كفالة","#"+tItem.wfromNo):'')
+      +(hasWarranty(tItem)?kv(en?"Warranty":"الكفالة",'<span class="'+(wStatus(tItem).on?"ok":"bad")+'">'+wStatus(tItem).text+'</span>'):'')
+      +((tItem.parts&&tItem.parts.length)?kv(en?"Parts":"القطع",tItem.parts.map(function(p){ return esc(p.name)+'×'+p.qty; }).join('، ')):'')
+      +'</div>'+dTag("r"+tItem.id)
+      +'<div class="rc-money">'+nums+'</div>'
+      +'<select class="ms">'+opts+'</select>'
+      +'<div class="rc-actions"><button type="button" class="qb" data-a="e">'+t("btn_edit")+'</button><button type="button" class="qb" data-a="r">'+t("btn_receipt")+'</button>'
+      +(fin?'<button type="button" class="qb" data-a="w">'+(en?"Warranty":"الكفالة")+'</button>':'<button type="button" class="qb" data-a="p">'+t("btn_parts")+'</button>')
+      +'<button type="button" class="del" data-a="d" aria-label="Delete">'+ic("x")+'</button></div>';
 
     var waBtn = d.querySelector(".wa-link");
     if(waBtn){

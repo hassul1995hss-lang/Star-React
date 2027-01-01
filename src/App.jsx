@@ -243,15 +243,15 @@ export default function App() {
 
   {/* هيكل البيع الاحترافي: الخطوة 1: اختيار الفئة أولاً (مثال: إكسسوار) */}
   <div id="catWrap">
-    <label style={{marginTop: '0', fontWeight: 'bold', color: 'var(--pri)'}} data-i18n="lbl_step1_cat">1. اختر الفئة أولاً (لتصفية الأصناف):</label>
+    <label style={{marginTop: '0', fontWeight: 'bold', color: 'var(--pri)'}} data-i18n="lbl_step1_cat">الفئة</label>
     <select id="cat" style={{borderColor: 'var(--pri)', fontWeight: '600'}}></select>
 
     {/* الخطوة 2: عرض الأصناف التابعة لهذه الفئة فقط */}
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px'}}>
-      <label style={{margin: '0', fontWeight: 'bold'}} data-i18n="lbl_step2_item">2. اختر الصنف التابع للفئة:</label>
+      <label style={{margin: '0', fontWeight: 'bold'}} data-i18n="lbl_step2_item">الصنف</label>
       <span id="stockBadge" style={{display: 'none'}} className="stock-badge"></span>
     </div>
-    <input id="itemFind" data-i18n-ph="ph_item_find" placeholder="🔍 بحث سريع: اكتب أول حرف من اسم الصنف..." autoComplete="off" style={{marginTop: '3px', marginBottom: '6px'}} /><select id="stockSel" style={{marginTop: '3px'}}></select>
+    <input id="itemFind" data-i18n-ph="ph_item_find" placeholder="بحث سريع: اكتب أول حرف من اسم الصنف..." autoComplete="off" style={{marginTop: '3px', marginBottom: '6px'}} /><select id="stockSel" style={{marginTop: '3px'}}></select>
     
     <div id="stockInfoBox" style={{display: 'none'}} className="stock-avail-box">
       <span data-i18n="lbl_stock_avail">الكمية المتوفرة بالمخزون:</span>
@@ -416,7 +416,7 @@ export default function App() {
   <button className="add" id="iAdd" data-i18n="btn_add_stock">إضافة للمخزون</button>
   <p className="hint" data-i18n="hint_stock_add">إذا كانت القطعة موجودة بنفس الاسم والفئة، تُضاف الكمية وتتحدّث الأسعار.</p>
 </div>
-<div className="card"><h2 data-i18n="h2_curr_stock">المخزون الحالي</h2><input id="iSearch" type="search" placeholder="🔍 بحث بالاسم أو الباركود… / Search name or barcode" autoComplete="off" style={{marginBottom: '8px'}} /><div id="iList"></div></div>
+<div className="card"><h2 data-i18n="h2_curr_stock">المخزون الحالي</h2><input id="iSearch" type="search" placeholder="بحث بالاسم أو الباركود… / Search name or barcode" autoComplete="off" style={{marginBottom: '8px'}} /><div id="iList"></div></div>
 <div className="card prf"><h2><span><svg className="i"><use href="#i-trash"/></svg><span data-i18n="h2_dmg">التالف (خارج المخزون ورأس المال)</span></span> <span id="dTot" className="bad"></span></h2><div id="dList"></div></div>
 </div>
 
@@ -584,7 +584,7 @@ export default function App() {
   <button type="button" data-t="war" data-i18n="w_tab_war">الضمان</button>
 </div>
 <div id="mDevices">
-<div className="grid" style={{marginBottom: '12px'}}>
+<div className="grid sum3" style={{marginBottom: '12px'}}>
   <div className="stat"><small data-i18n="st_m_work">قيد العمل</small><b id="mWork">0</b></div>
   <div className="stat"><small data-i18n="st_m_ready">جاهزة للتسليم</small><b id="mReady" className="ok">0</b></div>
   <div className="stat net"><small data-i18n="st_m_due">مستحق عند تسليم الأجهزة الجاهزة</small><b id="mDue">0</b></div>
@@ -747,6 +747,7 @@ export default function App() {
 <p id="bkMsg" className="hint" style={{fontSize: '14px', margin: '0 0 10px'}}></p>
 <div id="setMenu">
 <h2 className="set-title" data-i18n="tab_set">الإعدادات</h2>
+<div className="set-card">
 <div className="set-group" data-i18n="sg_g_general">عام</div>
 <button className="mrow" data-sp="shop"><span className="ic"><svg className="i"><use href="#i-store"/></svg></span><span className="mt"><span data-i18n="sg_shop">المحل والفاتورة</span><small data-i18n="sg_shop_d">الاسم واللوغو وبيانات الفاتورة</small></span></button>
 <button className="mrow" data-sp="pref"><span className="ic"><svg className="i"><use href="#i-sliders"/></svg></span><span className="mt"><span data-i18n="sg_pref">التفضيلات</span><small data-i18n="sg_pref_d">اللغة والعملة</small></span></button>
@@ -757,6 +758,7 @@ export default function App() {
 <button className="mrow" data-sp="app"><span className="ic"><svg className="i"><use href="#i-info"/></svg></span><span className="mt"><span data-i18n="sg_app">التطبيق والترخيص</span><small data-i18n="sg_app_d">الإصدار وتفعيل الاشتراك</small></span></button>
 <button className="mrow" data-sp="about"><span className="ic"><svg className="i"><use href="#i-user"/></svg></span><span className="mt"><span data-i18n="sg_about">حقوق الملكية والتواصل</span><small data-i18n="sg_about_d">المطوّر والدعم الفني</small></span></button>
 <button className="mrow danger" data-sp="danger"><span className="ic"><svg className="i"><use href="#i-trash"/></svg></span><span className="mt"><span style={{color: 'var(--bad)'}} data-i18n="sg_danger">منطقة الخطر</span><small data-i18n="sg_danger_d">ضبط المصنع ومسح البيانات</small></span></button>
+</div>
 </div>
 <div className="sp" id="sp-shop" style={{display: 'none'}}><div className="sp-head"><button className="sp-back" aria-label="Back"><svg className="i"><use href="#i-arrow"/></svg></button><h2><span data-i18n="sg_shop">المحل والفاتورة</span></h2></div><div className="card">
     <label data-i18n="lbl_shop_name">اسم المحل / المتجر:</label>

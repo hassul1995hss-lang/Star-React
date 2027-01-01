@@ -1,5 +1,5 @@
 /* خلفيات موحدة هادئة: كريمي دافئ نهاراً ورمادي داكن ليلاً، ويختلف لون التمييز فقط */
-const LIGHT = { bg: '#f1eee6', card: '#ffffff', card2: '#f7f5ef', line: '#e2ddd0', mut: '#55524a' };
+const LIGHT = { bg: '#f8fafc', card: '#ffffff', card2: '#f8fafc', line: '#e2e8f0', mut: '#64748b' };
 const DARK = { bg: '#121518', card: '#1b1f24', card2: '#16191d', line: '#2a3037', mut: '#959da6' };
 
 export const THEMES = [
@@ -28,7 +28,7 @@ export const THEMES = [
     id: 'rose',
     ar: 'توتي',
     en: 'Berry',
-    l: { pri: '#ad3d6b', pri2: '#d9b4c1', ...LIGHT },
+    l: { pri: '#9d174d', pri2: '#d9b4c1', ...LIGHT },
     d: { pri: '#bd5a82', pri2: '#d9b0bf', ...DARK },
   },
   {

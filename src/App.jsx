@@ -579,6 +579,11 @@ export default function App() {
 </div>
 
 <div id="vMnt" style={{display: 'none'}}>
+<div className="tabs" id="mTabs" style={{marginBottom: '12px'}}>
+  <button type="button" data-t="dev" className="on" data-i18n="w_tab_dev">الأجهزة</button>
+  <button type="button" data-t="war" data-i18n="w_tab_war">الضمان</button>
+</div>
+<div id="mDevices">
 <div className="grid" style={{marginBottom: '12px'}}>
   <div className="stat"><small data-i18n="st_m_work">قيد العمل</small><b id="mWork">0</b></div>
   <div className="stat"><small data-i18n="st_m_ready">جاهزة للتسليم</small><b id="mReady" className="ok">0</b></div>
@@ -590,6 +595,7 @@ export default function App() {
 <div className="card">
   <button className="add" id="mNew" style={{marginTop: '0'}} data-i18n="btn_m_new">+ استلام جهاز جديد</button>
   <div id="mForm" style={{display: 'none'}}>
+    <div id="mWarnW"></div>
     <label data-i18n="lbl_m_name">اسم العميل</label><input id="mName" />
     <label data-i18n="lbl_m_phone">رقم الهاتف</label><input id="mPhone" type="tel" inputMode="tel" data-i18n-ph="ph_m_phone" placeholder="مثال: 70123456 أو 03123456" />
     <label data-i18n="lbl_m_dev">الجهاز (الموديل)</label><input id="mDev" data-i18n-ph="ph_m_dev" placeholder="مثال: Samsung A12" />
@@ -622,6 +628,18 @@ export default function App() {
   <div id="mList"></div>
 </div>
 </div>
+<div id="mWarr" style={{display: 'none'}}>
+  <div className="card">
+    <input id="wSearch" data-i18n-ph="w_search" placeholder="بحث: اسم، هاتف، جهاز، IMEI، رقم الإيصال" />
+    <div className="tabs" id="wFilter" style={{marginTop: '8px'}}>
+      <button type="button" data-f="on" className="on" data-i18n="w_on">السارية</button>
+      <button type="button" data-f="off" data-i18n="w_off">المنتهية</button>
+      <button type="button" data-f="all" data-i18n="opt_m_all">الكل</button>
+    </div>
+    <div id="wList"></div>
+  </div>
+</div>
+</div>
 
 <div id="payDlg" style={{display: 'none', position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', background: 'rgba(0,0,0,.5)', zIndex: '70', alignItems: 'center', justifyContent: 'center', padding: '16px'}}>
   <div className="card" style={{width: '100%', maxWidth: '420px', margin: '0'}}>
@@ -643,6 +661,9 @@ export default function App() {
     <label data-i18n="lbl_m_fp">السعر النهائي (شامل العربون)</label><input id="mFP" type="number" inputMode="decimal" min="0" />
     <label data-i18n="lbl_m_pc">تكلفة القطع المستخدمة</label><input id="mPC" type="number" inputMode="decimal" min="0" />
     <label data-i18n="lbl_m_pay">المبلغ المقبوض الآن</label><input id="mPay" type="number" inputMode="decimal" min="0" />
+    <label data-i18n="w_dur">مدة الكفالة</label><select id="mWD"></select>
+    <input id="mWDc" type="number" inputMode="numeric" min="1" data-i18n-ph="w_custom_ph" placeholder="عدد الأيام" style={{display: 'none', marginTop: '6px'}} />
+    <label data-i18n="w_terms">شروط الكفالة</label><textarea id="mWT" rows="2"></textarea>
     <p className="hint" id="mDP" style={{marginBottom: '0'}}></p>
     <p className="hint" id="mDS"></p>
     <p className="hint" id="mDS2" style={{color: 'var(--pri)', fontWeight: '700', marginTop: '0'}}></p>

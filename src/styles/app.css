@@ -1549,3 +1549,10 @@ body:not(.day-stats) #dayCard,body:not(.day-stats) #salesStats,body:not(.day-sta
   body.is-desktop:not(.day-stats) #cartCard.cart-off{display:none!important}
   html[dir="ltr"] body.is-desktop:not(.day-stats) #cartCard.cart-empty::after{content:"No items yet"}
 }
+
+/* الكفالة */
+#wDlg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:71;align-items:center;justify-content:center;padding:16px}
+#wDlg>.card,#mDlg>.card{width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto}
+.w-note{border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:12px;padding:10px;margin:8px 0;font-size:13.5px;line-height:1.7}
+.w-note small{display:block}
+.w-note .qb{display:block;width:auto;padding:0 12px;margin-top:6px;font-size:13px}

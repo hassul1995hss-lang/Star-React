@@ -3,6 +3,8 @@ let __starInitialized = false;
 
 import { typeOf, itemState, groupTypes } from "./smart.js";
 
+import { W_DEFAULT_DAYS, W_PRESETS, wEnd, hasWarranty, wLeft, wLabel, findActive } from "./warranty.js";
+
 export function initStarPOS() {
   if (__starInitialized) return;
   __starInitialized = true;
@@ -131,7 +133,7 @@ var I18N = {
     btn_cancel: "إلغاء",
     hint_m_dep: "العربون لا يدخل في المبيعات اليومية، وإنما يُحتسب مع السعر النهائي في يوم التسليم.",
     opt_m_act: "النشطة",
-    opt_m_all: "الكل",
+    w_tab_dev: "الأجهزة", w_tab_war: "الضمان", w_search: "بحث: اسم، هاتف، جهاز، IMEI، رقم الإيصال", w_on: "السارية", w_off: "المنتهية", w_dur: "مدة الكفالة", w_terms: "شروط الكفالة", w_custom_ph: "عدد الأيام", opt_m_all: "الكل",
     opt_m_rec: "مستلم",
     opt_m_wrk: "قيد الإصلاح",
     opt_m_rdy: "جاهز للتسليم",
@@ -405,7 +407,7 @@ var I18N = {
     btn_cancel: "Cancel",
     hint_m_dep: "Deposit is not counted in daily sales until device delivery day.",
     opt_m_act: "Active",
-    opt_m_all: "All",
+    w_tab_dev: "Devices", w_tab_war: "Warranty", w_search: "Search: name, phone, device, IMEI, receipt no.", w_on: "Active", w_off: "Expired", w_dur: "Warranty duration", w_terms: "Warranty terms", w_custom_ph: "Number of days", opt_m_all: "All",
     opt_m_rec: "Received",
     opt_m_wrk: "In Progress",
     opt_m_rdy: "Ready for Pickup",
@@ -3028,12 +3030,114 @@ $("cartPaid").oninput=function(){ if(secOn()) $("cartPaidSec").value=Math.round(
 $("cartPaidSec").oninput=function(){ if(secOn()) $("cartPaid").value=Math.round(mNum($("cartPaidSec").value)/secCfg.rate*10000)/10000; updateDebtBox(); };
 
 /* ===== الصيانة ===== */
-var mEdit=null, mDelId=null;
+var mEdit=null, mDelId=null, mWFrom=null, wFilter="on", W_LIMIT=20;
+/* ===== الكفالة ===== */
+function wDefTerms(){ return isEn()?"Warranty does not cover breakage or water damage.":"الكفالة لا تشمل الكسر أو الماء."; }
+function wFill(sel, custom, days){
+  var en=isEn();
+  sel.innerHTML=W_PRESETS.map(function(d){ return '<option value="'+d+'">'+wLabel(d,en)+'</option>'; }).join("")+'<option value="c">'+(en?"Custom days…":"عدد أيام آخر…")+'</option>';
+  var preset=W_PRESETS.indexOf(days)>=0;
+  sel.value=preset?String(days):"c"; custom.value=preset?"":days; custom.style.display=preset?"none":"";
+  sel.onchange=function(){ custom.style.display=sel.value==="c"?"":"none"; if(sel.value==="c") custom.focus(); };
+}
+function wRead(sel, custom){ var v=sel.value==="c"?parseInt(custom.value,10):parseInt(sel.value,10); return v>0?v:0; }
+function wDays(n){ return n===1?"يوم واحد":n===2?"يومان":(n%100>=3&&n%100<=10)?n+" أيام":n+" يوماً"; }
+function wStatus(r){
+  var en=isEn(), left=wLeft(r,today());
+  if(left<0) return {on:false,text:en?("Expired "+(-left)+" days ago"):("منتهية منذ "+wDays(-left))};
+  if(left===0) return {on:true,text:en?"Ends today":"تنتهي اليوم"};
+  return {on:true,text:en?("Active, "+left+" days left"):("سارية، باقي "+wDays(left))};
+}
+function wMessage(r){
+  var sn=shopProfile.name||"", en=isEn();
+  return (sn?sn+"\n":"")+(en
+    ? "Hello "+r.name+", your "+r.dev+" has been delivered (receipt #"+r.no+").\nWarranty: "+wLabel(r.wdays,true)+", until "+wEnd(r)+"."
+    : "مرحباً "+r.name+"، تم تسليم جهازك "+r.dev+" (إيصال #"+r.no+").\nالكفالة: "+wLabel(r.wdays,false)+"، حتى "+wEnd(r)+".")
+    +(r.wterms?"\n"+r.wterms:"");
+}
+function wSend(r){ openWhatsAppMessage(r.phone||"", wMessage(r)); }
+function wBox(html){
+  var d=$("wDlg");
+  if(!d){ d=document.createElement("div"); d.id="wDlg"; document.body.appendChild(d); }
+  d.innerHTML='<div class="card">'+html+'</div>'; d.style.display="flex"; return d;
+}
+/* بعد التسليم: عرض إرسال الكفالة (الإرسال بضغطة من المستخدم) */
+function wOffer(r){
+  var en=isEn(), d=wBox('<h2>'+(en?"Device delivered":"تم تسليم الجهاز")+'</h2><p class="hint">'+esc(r.dev)+' · '+(en?"Warranty until ":"الكفالة حتى ")+wEnd(r)+'</p>'
+    +'<button type="button" class="add" id="wGo">'+(en?"Send warranty on WhatsApp":"إرسال الكفالة واتساب")+'</button><button type="button" class="add sec" id="wNo">'+(en?"Close":"إغلاق")+'</button>');
+  d.querySelector("#wGo").onclick=function(){ d.style.display="none"; wSend(r); };
+  d.querySelector("#wNo").onclick=function(){ d.style.display="none"; };
+}
+function wEdit(id){
+  var r=mFind(id); if(!r||r.status!=="delivered") return;
+  var en=isEn(), d=wBox('<h2>'+(en?"Warranty":"الكفالة")+' #'+r.no+'</h2><label>'+(en?"Duration (from delivery ":"المدة (من تاريخ التسليم ")+esc(r.delivered||"")+')</label><select id="weD"></select>'
+    +'<input id="weC" type="number" min="1" style="margin-top:6px"><label>'+(en?"Terms":"الشروط")+'</label><textarea id="weT" rows="3"></textarea>'
+    +'<button type="button" class="add" id="weOk">'+(en?"Save":"حفظ")+'</button><button type="button" class="add sec" id="weX">'+(en?"Cancel":"إلغاء")+'</button>');
+  wFill(d.querySelector("#weD"), d.querySelector("#weC"), r.wdays===undefined?W_DEFAULT_DAYS:r.wdays);
+  d.querySelector("#weT").value=r.wterms===undefined?wDefTerms():r.wterms;
+  d.querySelector("#weOk").onclick=function(){
+    r.wdays=wRead(d.querySelector("#weD"), d.querySelector("#weC")); r.wterms=d.querySelector("#weT").value.trim();
+    r.wstart=r.wstart||r.delivered||today(); r.upd=Date.now(); d.style.display="none"; save(); renderAll();
+    toast(en?"Warranty saved":"تم حفظ الكفالة");
+  };
+  d.querySelector("#weX").onclick=function(){ d.style.display="none"; };
+}
+/* استلام جهاز عائد ضمن الكفالة: طلب جديد مربوط بالإصلاح السابق بسعر صفر */
+function wClaim(id){
+  var r=mFind(id); if(!r) return;
+  wTab("dev"); mClear(); mFormShow(true); mWFrom=r.id;
+  $("mName").value=r.name; $("mPhone").value=r.phone||""; $("mDev").value=r.dev; $("mImei").value=r.imei||""; $("mPrice").value="0";
+  $("mWarnW").innerHTML='<div class="w-note">'+(isEn()?"Warranty return for receipt #":"عودة ضمن كفالة الإيصال #")+r.no+'</div>';
+  try{ $("mForm").scrollIntoView(); }catch(e){}
+  $("mIssue").focus();
+}
+/* تنبيه عند استلام جهاز لزبون لديه كفالة سارية */
+function wCheckIntake(){
+  var box=$("mWarnW"); if(!box||mEdit||mWFrom) return;
+  var list=findActive(rep, $("mPhone").value, $("mImei").value, today());
+  box.innerHTML=list.slice(0,3).map(function(r){
+    return '<div class="w-note">'+(isEn()?"Active warranty: ":"لديه كفالة سارية: ")+'<b>'+esc(r.dev)+'</b> #'+r.no+' · '+wStatus(r).text+(r.wterms?'<small>'+esc(r.wterms)+'</small>':'')
+      +'<button type="button" class="qb" data-w="'+r.id+'">'+(isEn()?"Receive under warranty":"استلام ضمن الكفالة")+'</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-w]").forEach(function(b){ b.onclick=function(){ wClaim(+b.getAttribute("data-w")); }; });
+}
+function wTab(t){
+  if(!$("mWarr")) return;
+  $("mDevices").style.display=t==="dev"?"":"none"; $("mWarr").style.display=t==="war"?"":"none";
+  $("mTabs").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-t")===t); });
+  if(t==="war") renderWarr();
+}
+function renderWarr(){
+  var box=$("wList"); if(!box) return;
+  var en=isEn(), q=$("wSearch").value.trim().toLowerCase();
+  var all=rep.filter(hasWarranty);
+  /* البحث يشمل السارية والمنتهية معاً */
+  var rows=all.filter(function(r){
+    if(q) return (r.name+" "+(r.phone||"")+" "+r.dev+" "+(r.imei||"")+" #"+r.no).toLowerCase().indexOf(q)>=0;
+    return wFilter==="all" || (wFilter==="on")===(wLeft(r,today())>=0);
+  }).sort(function(a,b){ var x=wLeft(a,today()), y=wLeft(b,today()); return (x<0)-(y<0) || (x<0?y-x:x-y); });
+  $("wFilter").style.opacity=q?".45":"";
+  $("wFilter").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-f")===wFilter); });
+  box.innerHTML=rows.length?"":'<div class="empty">'+(en?"No warranties here":"لا توجد كفالات هنا")+'</div>';
+  rows.slice(0,W_LIMIT).forEach(function(r){
+    var s=wStatus(r), d=document.createElement("div"); d.className="item"; d.style.display="block";
+    d.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px"><b>#'+r.no+' · '+esc(r.dev)+'</b><span class="'+(s.on?"ok":"bad")+'" style="font-weight:700;font-size:12px">'+s.text+'</span></div>'
+      +'<small>'+esc(r.name)+(r.phone?' · '+esc(r.phone):'')+'</small>'+(r.issue?'<small>'+(en?"Repair: ":"العطل: ")+esc(r.issue)+'</small>':'')
+      +'<small>'+(en?"From ":"من ")+r.wstart+(en?" to ":" إلى ")+wEnd(r)+' ('+wLabel(r.wdays,en)+')</small>'+(r.wterms?'<small>'+esc(r.wterms)+'</small>':'')
+      +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+(s.on?'<button type="button" class="qb" data-a="c" style="width:auto;padding:0 10px;font-size:13px">'+(en?"Receive under warranty":"استلام ضمن الكفالة")+'</button>':'')
+      +'<button type="button" class="qb" data-a="s" style="width:auto;padding:0 10px;font-size:13px">'+(en?"WhatsApp":"واتساب")+'</button><button type="button" class="qb" data-a="e" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_edit")+'</button></div>';
+    var c=d.querySelector('[data-a="c"]'); if(c) c.onclick=function(){ wClaim(r.id); };
+    d.querySelector('[data-a="s"]').onclick=function(){ wSend(r); };
+    d.querySelector('[data-a="e"]').onclick=function(){ wEdit(r.id); };
+    box.appendChild(d);
+  });
+  if(rows.length>W_LIMIT) box.appendChild(_moreBtn(rows.length-W_LIMIT,function(){ W_LIMIT+=20; renderWarr(); }));
+}
 function mNum(v){ var n=parseFloat(v); return isNaN(n)?0:n; }
 function mFormShow(on){ $("mForm").style.display=on?"":"none"; $("mNew").style.display=on?"none":""; }
 function mClear(){
   ["mName","mPhone","mDev","mImei","mIssue","mAcc","mPrice","mDep"].forEach(function(i){ $(i).value=""; });
-  mEdit=null; $("mSave").textContent=t("btn_m_save");
+  mEdit=null; mWFrom=null; if($("mWarnW")) $("mWarnW").innerHTML=""; $("mSave").textContent=t("btn_m_save");
 }
 function mFind(id){ return rep.filter(function(x){ return x.id===id; })[0]; }
 function repAdd(){
@@ -3048,13 +3152,14 @@ function repAdd(){
     var no=rep.reduce(function(m,x){ return Math.max(m,x.no||0); },0)+1;
     var n={id:Date.now(),no:no,date:today(),status:"received",parts:[],upd:Date.now()};
     Object.keys(f).forEach(function(k){ n[k]=f[k]; });
+    if(mWFrom){ var src=mFind(mWFrom); n.wfrom=mWFrom; if(src) n.wfromNo=src.no; }
     rep.push(n);
   }
   save(); mClear(); mFormShow(false); renderAll();
   toast(wasEdit?(isEn()?"Repair order updated":"تم تعديل طلب الصيانة"):(isEn()?"Repair order saved":"تم حفظ طلب الصيانة"));
 }
 function repEdit(id){
-  var tItem=mFind(id); if(!tItem) return; mEdit=id;
+  var tItem=mFind(id); if(!tItem) return; mEdit=id; mWFrom=null; if($("mWarnW")) $("mWarnW").innerHTML="";
   $("mName").value=tItem.name; $("mPhone").value=tItem.phone||""; $("mDev").value=tItem.dev; $("mImei").value=tItem.imei||""; $("mIssue").value=tItem.issue||""; $("mAcc").value=tItem.acc||""; $("mPrice").value=tItem.price||""; $("mDep").value=tItem.dep||"";
   $("mSave").textContent=(currentLang==="en")?"Save Changes":"حفظ التعديل";
   mFormShow(true);
@@ -3065,7 +3170,7 @@ function undeliver(tItem){
   dRemove("r"+tItem.id);
   if(tItem.sale){ data=data.filter(function(e){ return e.id!==tItem.sale; }); tomb[tItem.sale]=Date.now(); tItem.sale=null; }
   if(tItem.saleAdj){ data=data.filter(function(e){ return e.id!==tItem.saleAdj; }); tomb[tItem.saleAdj]=Date.now(); tItem.saleAdj=null; }
-  tItem.delivered=null; tItem.fprice=null; tItem.pcost=null;
+  tItem.delivered=null; tItem.fprice=null; tItem.pcost=null; tItem.wstart=null;
 }
 function repStatus(id,st){
   var tItem=mFind(id); if(!tItem||tItem.status===st){ renderAll(); return; }
@@ -3073,6 +3178,10 @@ function repStatus(id,st){
     mDelId=id;
     $("mDT").textContent=(currentLang==="en"?"Deliver: ":"تسليم: ")+tItem.dev;
     $("mFP").value=tItem.price||""; $("mPC").value=tItem.xcost||"";
+    /* جهاز عائد ضمن الكفالة لا يأخذ كفالة جديدة تلقائياً */
+    wFill($("mWD"), $("mWDc"), tItem.wdays!==undefined?tItem.wdays:(tItem.wfrom?0:W_DEFAULT_DAYS));
+    $("mWT").value=tItem.wterms!==undefined?tItem.wterms:wDefTerms();
+    if(tItem.wfrom&&!tItem.price) $("mFP").value="0"; /* إصلاح مجاني ضمن الكفالة */
     mPayTouched=false; dlgHint(); $("mDlg").style.display="flex"; return;
   }
   if(tItem.status==="delivered") undeliver(tItem);
@@ -3111,9 +3220,10 @@ function repDeliver(adj){
   data.push(e);
   if(adj!==0){ data.push({id:e.id+5,date:today(),type:"mnt",name:(adj<0?(en?"Discount":"حسم"):(en?"Extra received":"زيادة مقبوضة"))+" — "+tItem.dev,cat:REPAIR_CAT,adj:1,price:adj,cost:0,qty:1,sid:null,tk:0,rid:null,curr:curSymbol,cust:tItem.name,sr:secCfg.rate,ss:secCfg.sym}); tItem.saleAdj=e.id+5; } else { tItem.saleAdj=null; }
   tItem.sale=e.id; tItem.fprice=fp; tItem.pcost=pc; tItem.xcost=xc; tItem.delivered=today(); tItem.status="delivered"; tItem.upd=Date.now();
+  tItem.wdays=wRead($("mWD"),$("mWDc")); tItem.wterms=$("mWT").value.trim(); tItem.wstart=today();
   if(rem>0) dAdd({id:e.id+1,cust:tItem.name,phone:tItem.phone||"",kind:"mnt",amt:rem,ref:"r"+tItem.id,date:today(),desc:(en?"Repair #":"صيانة #")+tItem.no+" · "+tItem.dev});
   $("mDlg").style.display="none"; mDelId=null; save(); renderAll();
-  toast(isEn()?"Device delivered":"تم تسليم الجهاز");
+  if(tItem.wdays>0) wOffer(tItem); else toast(isEn()?"Device delivered":"تم تسليم الجهاز");
 }
 function repDel(id){
   var tItem=mFind(id); if(!tItem) return;
@@ -3174,7 +3284,13 @@ function partsRemove(ix){
   if(it) it.qty+=p.qty;
   r.parts.splice(ix,1); r.upd=Date.now(); save(); renderAll(); renderParts();
 }
-function receipt(tItem){
+function wLines(r){
+  if(!hasWarranty(r)) return "";
+  var en=isEn();
+  return (en?"\nWarranty: ":"\nالكفالة: ")+wLabel(r.wdays,en)+(en?", until ":"، حتى ")+wEnd(r)+(r.wterms?"\n"+r.wterms:"");
+}
+function receipt(tItem){ return receiptBase(tItem)+wLines(tItem); }
+function receiptBase(tItem){
   var sName = shopProfile.name || "";
   if(currentLang==="en"){
     return sName + " - Repair Receipt #" + tItem.no + "\nDate: " + tItem.date + "\nCustomer: " + tItem.name + (tItem.phone?" ("+tItem.phone+")":"") + "\nDevice: " + tItem.dev + (tItem.imei?"\nIMEI: "+tItem.imei:"") + "\nIssue: " + (tItem.issue||"-") + (tItem.acc?"\nAccessories: "+tItem.acc:"") + "\nAgreed Price: " + fmt(tItem.price) + "\nDeposit: " + fmt(tItem.dep) + "\nRemaining: " + fmt(tItem.price-tItem.dep);
@@ -3205,6 +3321,7 @@ function copyReceipt(tItem){
   copyToClipboard(x, done, fail);
 }
 function renderMnt(){
+  if($("mWarr")&&$("mWarr").style.display!=="none") renderWarr();
   var w=0,r=0,due=0;
   rep.forEach(function(tItem){ if(tItem.status==="received"||tItem.status==="working") w++; if(tItem.status==="ready"){ r++; due+=tItem.price-tItem.dep; } });
   $("mWork").textContent=w; $("mReady").textContent=r; $("mDue").textContent=fmt(due);
@@ -3237,7 +3354,9 @@ function renderMnt(){
       +'<small>'+esc(tItem.name)+phoneHtml+'</small>'
       +(tItem.issue?'<small>'+issueTxt+esc(tItem.issue)+'</small>':'')+(tItem.acc?'<small>'+accTxt+esc(tItem.acc)+'</small>':'')
       +'<small>'+recTxt+tItem.date+(tItem.delivered?delivTxt+tItem.delivered:'')+'</small>'
-      +'<small>'+priceDetails+'</small>'+dTag("r"+tItem.id)+((tItem.parts&&tItem.parts.length)?'<small>'+ic("chip")+' '+tItem.parts.map(function(p){ return esc(p.name)+'×'+p.qty; }).join('، ')+'</small>':'')
+      +'<small>'+priceDetails+'</small>'+(tItem.wfromNo?'<small>'+(currentLang==="en"?"Warranty return of #":"عودة ضمن كفالة #")+tItem.wfromNo+'</small>':'')
+      +(hasWarranty(tItem)?'<small class="'+(wStatus(tItem).on?"ok":"bad")+'">'+(currentLang==="en"?"Warranty: ":"الكفالة: ")+wStatus(tItem).text+'</small>':'')
+      +(fin?'<button type="button" class="qb" data-a="w" style="width:auto;padding:0 10px;font-size:13px">'+(currentLang==="en"?"Warranty":"الكفالة")+'</button>':'')+dTag("r"+tItem.id)+((tItem.parts&&tItem.parts.length)?'<small>'+ic("chip")+' '+tItem.parts.map(function(p){ return esc(p.name)+'×'+p.qty; }).join('، ')+'</small>':'')
       +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center"><select class="ms" style="flex:1;min-width:130px">'+opts+'</select><button class="qb" data-a="e" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_edit")+'</button><button class="qb" data-a="r" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_receipt")+'</button>'+(fin?'':'<button class="qb" data-a="p" style="width:auto;padding:0 10px;font-size:13px">'+t("btn_parts")+'</button>')+'<button class="del" data-a="d" aria-label="Delete">'+ic("x")+'</button></div>';
 
     var waBtn = d.querySelector(".wa-link");
@@ -3251,10 +3370,18 @@ function renderMnt(){
     d.querySelector('[data-a="e"]').onclick=function(){ repEdit(tItem.id); };
     d.querySelector('[data-a="r"]').onclick=function(){ copyReceipt(tItem); };
     d.querySelector('[data-a="d"]').onclick=function(){ repDel(tItem.id); };
+    var wb=d.querySelector('[data-a="w"]'); if(wb) wb.onclick=function(){ wEdit(tItem.id); };
     var pb=d.querySelector('[data-a="p"]'); if(pb) pb.onclick=function(){ partsOpen(tItem.id); };
     C.appendChild(d);
   });
   if(mRest>0) C.appendChild(_moreBtn(mRest,function(){ MNT_LIMIT+=PG.mnt; renderMnt(); }));
+}
+if($("mTabs")){
+  $("mTabs").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ wTab(b.getAttribute("data-t")); }; });
+  $("wFilter").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ wFilter=b.getAttribute("data-f"); W_LIMIT=20; $("wSearch").value=""; renderWarr(); }; });
+  $("wSearch").oninput=_deb(function(){ W_LIMIT=20; renderWarr(); },200);
+  $("mPhone").addEventListener("input",_deb(wCheckIntake,200));
+  $("mImei").addEventListener("input",_deb(wCheckIntake,200));
 }
 $("mNew").onclick=function(){ mClear(); mFormShow(true); $("mName").focus(); };
 $("mCancel").onclick=function(){ mClear(); mFormShow(false); };

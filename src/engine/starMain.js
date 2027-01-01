@@ -888,7 +888,7 @@ function updateItemsForSelectedCategory(){
     extraN = filteredItems.length - shownItems.length;
   }
   shownItems.forEach(function(i){
-    h += '<option value="' + i.id + '">' + esc(i.name) + ' [' + t("txt_available") + ' ' + i.qty + ']</option>';
+    h += '<option value="' + i.id + '">' + esc(i.name) + '</option>';
   });
   if(extraN > 0) h += '<option value="" disabled>' + (isEn() ? ('… +' + extraN + ' more — type in the search box') : ('… +' + extraN + ' صنف آخر — اكتب في خانة البحث')) + '</option>';
 
@@ -4564,6 +4564,7 @@ setInterval(function(){ checkLicenseStatus(false); }, 60000);
 
   /* المعالج الموحد لزر الرجوع (هاتف / إيماءة السحب / كيبورد / ماوس) */
   function handleAppBack(fromNative){
+    var sheet=document.querySelector(".sheet-wrap"); if(sheet){ sheet.remove(); return; }
     /* 1. شاشات إجبارية لا يجوز تجاوزها بزر الرجوع */
     if(isShown($("policyModal")) && polMandatory){
       if(Date.now() - lastRootBackTs < 2200){ exitApplication(); return true; }

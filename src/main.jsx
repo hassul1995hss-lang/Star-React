@@ -3,6 +3,8 @@ import './utils/themes.js';
 import './utils/tauriBridge.js';
 import './styles/app.css';
 import './styles/ds.css';
+import { initSelectSheet } from './engine/selectSheet.js';
+initSelectSheet();
 import { initCurrencyStyle } from './engine/currency.js';
 initCurrencyStyle();
 import { StrictMode } from 'react';
